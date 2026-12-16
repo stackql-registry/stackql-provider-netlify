@@ -15,6 +15,7 @@ description: Query, deploy and manage Netlify sites, deploys, builds, environmen
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
