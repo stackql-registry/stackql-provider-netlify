@@ -734,7 +734,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-deploy_id"><code>deploy_id</code></a>, <a href="#parameter-code_sha"><code>code_sha</code></a>, <a href="#parameter-file_body"><code>file_body</code></a></td>
     <td><a href="#parameter-size"><code>size</code></a>, <a href="#parameter-X-Nf-Retry-Count"><code>X-Nf-Retry-Count</code></a></td>
-    <td>Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy&lt;br /&gt;declared in its `server` property.&lt;br /&gt;</td>
+    <td>Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy<br />declared in its `server` property.<br /></td>
 </tr>
 <tr>
     <td><a href="#upload_edge_function"><CopyableCode code="upload_edge_function" /></a></td>
@@ -1443,7 +1443,7 @@ EXEC netlify.deploys.deploys.upload_function
 </TabItem>
 <TabItem value="upload_server">
 
-Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy&lt;br /&gt;declared in its `server` property.&lt;br /&gt;
+Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy<br />declared in its `server` property.<br />
 
 ```sql
 EXEC netlify.deploys.deploys.upload_server 
