@@ -715,7 +715,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td>&#91;Beta&#93; Unlinks the repo from the site.&lt;br /&gt;&lt;br /&gt;This action will also:&lt;br /&gt;- Delete associated deploy keys&lt;br /&gt;- Delete outgoing webhooks for the repo&lt;br /&gt;- Delete the site's build hooks</td>
+    <td>&#91;Beta&#93; Unlinks the repo from the site.<br /><br />This action will also:<br />- Delete associated deploy keys<br />- Delete outgoing webhooks for the repo<br />- Delete the site's build hooks</td>
 </tr>
 <tr>
     <td><a href="#enable"><CopyableCode code="enable" /></a></td>
@@ -1544,7 +1544,7 @@ EXEC netlify.sites.sites.purge_cache
 </TabItem>
 <TabItem value="unlink_repo">
 
-&#91;Beta&#93; Unlinks the repo from the site.&lt;br /&gt;&lt;br /&gt;This action will also:&lt;br /&gt;- Delete associated deploy keys&lt;br /&gt;- Delete outgoing webhooks for the repo&lt;br /&gt;- Delete the site's build hooks
+&#91;Beta&#93; Unlinks the repo from the site.<br /><br />This action will also:<br />- Delete associated deploy keys<br />- Delete outgoing webhooks for the repo<br />- Delete the site's build hooks
 
 ```sql
 EXEC netlify.sites.sites.unlink_repo 

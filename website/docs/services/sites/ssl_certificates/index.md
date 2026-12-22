@@ -155,7 +155,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td><a href="#parameter-certificate"><code>certificate</code></a>, <a href="#parameter-key"><code>key</code></a>, <a href="#parameter-ca_certificates"><code>ca_certificates</code></a></td>
-    <td>Provisions or updates a TLS certificate for the site.&lt;br /&gt;&lt;br /&gt;**Creating a certificate (site has no certificate):**&lt;br /&gt;- Omit certificate params to initiate Let's Encrypt provisioning&lt;br /&gt;- Provide certificate, key, and ca_certificates to upload a custom certificate&lt;br /&gt;&lt;br /&gt;**Updating a certificate (site already has a certificate):**&lt;br /&gt;- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate&lt;br /&gt;- Use POST /api/v1/sites/&#123;site_id&#125;/ssl/renew to renew an existing Let's Encrypt certificate</td>
+    <td>Provisions or updates a TLS certificate for the site.<br /><br />**Creating a certificate (site has no certificate):**<br />- Omit certificate params to initiate Let's Encrypt provisioning<br />- Provide certificate, key, and ca_certificates to upload a custom certificate<br /><br />**Updating a certificate (site already has a certificate):**<br />- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate<br />- Use POST /api/v1/sites/&#123;site_id&#125;/ssl/renew to renew an existing Let's Encrypt certificate</td>
 </tr>
 </tbody>
 </table>
@@ -257,7 +257,7 @@ AND domain = '{{ domain }}' -- required
 >
 <TabItem value="provision">
 
-Provisions or updates a TLS certificate for the site.&lt;br /&gt;&lt;br /&gt;**Creating a certificate (site has no certificate):**&lt;br /&gt;- Omit certificate params to initiate Let's Encrypt provisioning&lt;br /&gt;- Provide certificate, key, and ca_certificates to upload a custom certificate&lt;br /&gt;&lt;br /&gt;**Updating a certificate (site already has a certificate):**&lt;br /&gt;- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate&lt;br /&gt;- Use POST /api/v1/sites/&#123;site_id&#125;/ssl/renew to renew an existing Let's Encrypt certificate
+Provisions or updates a TLS certificate for the site.<br /><br />**Creating a certificate (site has no certificate):**<br />- Omit certificate params to initiate Let's Encrypt provisioning<br />- Provide certificate, key, and ca_certificates to upload a custom certificate<br /><br />**Updating a certificate (site already has a certificate):**<br />- REQUIRES certificate, key, and ca_certificates to replace with a new custom certificate<br />- Use POST /api/v1/sites/&#123;site_id&#125;/ssl/renew to renew an existing Let's Encrypt certificate
 
 ```sql
 INSERT INTO netlify.sites.ssl_certificates (

@@ -163,7 +163,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td><a href="#parameter-branch"><code>branch</code></a>, <a href="#parameter-clear_cache"><code>clear_cache</code></a>, <a href="#parameter-commit_sha"><code>commit_sha</code></a>, <a href="#parameter-draft"><code>draft</code></a>, <a href="#parameter-image"><code>image</code></a>, <a href="#parameter-review_id"><code>review_id</code></a>, <a href="#parameter-template_id"><code>template_id</code></a>, <a href="#parameter-title"><code>title</code></a></td>
-    <td>Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.&lt;br /&gt;&lt;br /&gt;Files for build can be uploaded as a zipped site using one of these methods:&lt;br /&gt;1. Set Content-Type to 'application/zip' and send the zip file as the raw request body&lt;br /&gt;2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field&lt;br /&gt;</td>
+    <td>Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.<br /><br />Files for build can be uploaded as a zipped site using one of these methods:<br />1. Set Content-Type to 'application/zip' and send the zip file as the raw request body<br />2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field<br /></td>
 </tr>
 <tr>
     <td><a href="#update_log"><CopyableCode code="update_log" /></a></td>
@@ -338,7 +338,7 @@ WHERE build_id = '{{ build_id }}' -- required
 >
 <TabItem value="create">
 
-Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.&lt;br /&gt;&lt;br /&gt;Files for build can be uploaded as a zipped site using one of these methods:&lt;br /&gt;1. Set Content-Type to 'application/zip' and send the zip file as the raw request body&lt;br /&gt;2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field&lt;br /&gt;
+Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.<br /><br />Files for build can be uploaded as a zipped site using one of these methods:<br />1. Set Content-Type to 'application/zip' and send the zip file as the raw request body<br />2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field<br />
 
 ```sql
 INSERT INTO netlify.builds.builds (
