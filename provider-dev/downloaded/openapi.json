@@ -1,12 +1,12 @@
 {
   "openapi": "3.0.0",
   "info": {
-    "version": "2.57.0",
+    "version": "3.2.0",
     "title": "Netlify's API documentation",
     "description": "Netlify is a hosting service for the programmable web. It understands your documents and provides an API to handle atomic deploys of websites, manage form submissions, inject JavaScript snippets, and much more. This is a REST-style API that uses JSON for serialization and OAuth 2 for authentication.\n\nThis document is an OpenAPI reference for the Netlify API that you can explore. For more detailed instructions for common uses, please visit the [online documentation](https://www.netlify.com/docs/api/). Visit our Community forum to join the conversation about [understanding and using Netlify's API](https://community.netlify.com/t/common-issue-understanding-and-using-netlifys-api/160).\n\nAdditionally, we have two API clients for your convenience:\n- [Go Client](https://github.com/netlify/open-api#go-client)\n- [JS Client](https://github.com/netlify/build/tree/main/packages/js-client)",
     "termsOfService": "https://www.netlify.com/legal/terms-of-use/",
     "x-logo": {
-      "url": "netlify-logo.png",
+      "url": "netlify-logo.svg",
       "href": "https://www.netlify.com/docs/",
       "altText": "Netlify"
     }
@@ -24,6 +24,7 @@
     "/sites": {
       "get": {
         "operationId": "listSites",
+        "summary": "List sites",
         "tags": [
           "site"
         ],
@@ -210,6 +211,13 @@
                               "type": "string"
                             },
                             "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                          },
+                          "required_server": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                           },
                           "error_message": {
                             "type": "string"
@@ -442,6 +450,7 @@
       },
       "post": {
         "operationId": "createSite",
+        "summary": "Create a site",
         "tags": [
           "site"
         ],
@@ -599,6 +608,13 @@
                             "type": "string"
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                        },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                         },
                         "error_message": {
                           "type": "string"
@@ -842,6 +858,7 @@
       ],
       "get": {
         "operationId": "getSite",
+        "summary": "Get a site",
         "tags": [
           "site"
         ],
@@ -997,6 +1014,13 @@
                             "type": "string"
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                        },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                         },
                         "error_message": {
                           "type": "string"
@@ -1228,6 +1252,7 @@
       },
       "patch": {
         "operationId": "updateSite",
+        "summary": "Update a site",
         "tags": [
           "site"
         ],
@@ -1376,6 +1401,13 @@
                             "type": "string"
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                        },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                         },
                         "error_message": {
                           "type": "string"
@@ -1607,6 +1639,7 @@
       },
       "delete": {
         "operationId": "deleteSite",
+        "summary": "Delete a site",
         "tags": [
           "site"
         ],
@@ -1643,6 +1676,7 @@
     "/sites/{site_id}/ssl": {
       "post": {
         "operationId": "provisionSiteTLSCertificate",
+        "summary": "Provision or update a site's TLS certificate",
         "tags": [
           "sniCertificate"
         ],
@@ -1745,6 +1779,7 @@
       },
       "get": {
         "operationId": "showSiteTLSCertificate",
+        "summary": "Get a site's TLS certificate",
         "tags": [
           "sniCertificate"
         ],
@@ -1821,6 +1856,8 @@
     "/sites/{site_id}/ssl/certificates": {
       "get": {
         "operationId": "getAllCertificates",
+        "summary": "List TLS certificates for a site's domain",
+        "description": "Returns details about the certificates associated with a domain. The site must be using the domain.",
         "tags": [
           "sniCertificate"
         ],
@@ -1894,6 +1931,7 @@
           "environmentVariables"
         ],
         "operationId": "getEnvVars",
+        "summary": "List environment variables for a team or site",
         "parameters": [
           {
             "name": "account_id",
@@ -2085,6 +2123,7 @@
           "environmentVariables"
         ],
         "operationId": "createEnvVars",
+        "summary": "Create environment variables",
         "description": "Creates new environment variables. Granular scopes are available on Pro plans and above.",
         "parameters": [
           {
@@ -2317,6 +2356,7 @@
           "environmentVariables"
         ],
         "operationId": "getEnvVar",
+        "summary": "Get an environment variable",
         "parameters": [
           {
             "name": "account_id",
@@ -2482,6 +2522,7 @@
           "environmentVariables"
         ],
         "operationId": "updateEnvVar",
+        "summary": "Update an environment variable",
         "description": "Updates an existing environment variable and all of its values. Existing values will be replaced by values provided.",
         "parameters": [
           {
@@ -2715,6 +2756,7 @@
           "environmentVariables"
         ],
         "operationId": "setEnvVarValue",
+        "summary": "Set a value on an environment variable",
         "description": "Updates or creates a new value for an existing environment variable.",
         "parameters": [
           {
@@ -2911,6 +2953,7 @@
           "environmentVariables"
         ],
         "operationId": "deleteEnvVar",
+        "summary": "Delete an environment variable",
         "parameters": [
           {
             "name": "account_id",
@@ -2977,6 +3020,7 @@
           "environmentVariables"
         ],
         "operationId": "deleteEnvVarValue",
+        "summary": "Delete an environment variable value",
         "parameters": [
           {
             "name": "account_id",
@@ -3049,6 +3093,7 @@
     "/sites/{site_id}/functions": {
       "get": {
         "operationId": "searchSiteFunctions",
+        "summary": "Search a site's functions",
         "tags": [
           "function"
         ],
@@ -3137,6 +3182,7 @@
     "/sites/{site_id}/forms": {
       "get": {
         "operationId": "listSiteForms",
+        "summary": "List a site's forms",
         "tags": [
           "form"
         ],
@@ -3224,6 +3270,8 @@
     "/sites/{site_id}/forms/{form_id}": {
       "delete": {
         "operationId": "deleteSiteForm",
+        "summary": "Delete a form",
+        "description": "Deletes a form and all of its submissions.",
         "tags": [
           "form"
         ],
@@ -3278,6 +3326,7 @@
     "/sites/{site_id}/submissions": {
       "get": {
         "operationId": "listSiteSubmissions",
+        "summary": "List a site's form submissions",
         "tags": [
           "submission"
         ],
@@ -3392,6 +3441,7 @@
     "/sites/{site_id}/files": {
       "get": {
         "operationId": "listSiteFiles",
+        "summary": "List a site's files",
         "tags": [
           "file"
         ],
@@ -3476,6 +3526,8 @@
       ],
       "get": {
         "operationId": "listSiteAssets",
+        "summary": "List a site's assets",
+        "description": "_This endpoint is only available to certain sites._",
         "tags": [
           "asset"
         ],
@@ -3561,6 +3613,8 @@
       },
       "post": {
         "operationId": "createSiteAsset",
+        "summary": "Create a site asset",
+        "description": "_This endpoint is only available to certain sites._",
         "tags": [
           "asset"
         ],
@@ -3716,6 +3770,8 @@
       ],
       "get": {
         "operationId": "getSiteAssetInfo",
+        "summary": "Get a site asset",
+        "description": "_This endpoint is only available to certain sites._",
         "tags": [
           "asset"
         ],
@@ -3798,6 +3854,8 @@
       },
       "put": {
         "operationId": "updateSiteAsset",
+        "summary": "Update a site asset's state",
+        "description": "_This endpoint is only available to certain sites._",
         "tags": [
           "asset"
         ],
@@ -3890,6 +3948,8 @@
       },
       "delete": {
         "operationId": "deleteSiteAsset",
+        "summary": "Delete a site asset",
+        "description": "_This endpoint is only available to certain sites._",
         "tags": [
           "asset"
         ],
@@ -3944,6 +4004,8 @@
       ],
       "get": {
         "operationId": "getSiteAssetPublicSignature",
+        "summary": "Get a site asset's URL",
+        "description": "Returns the URL of the asset. If the asset isn't publicly visible, returns a signed URL. _This endpoint is only available to certain sites._",
         "tags": [
           "assetPublicSignature"
         ],
@@ -3992,6 +4054,8 @@
     "/sites/{site_id}/files/{file_path}": {
       "get": {
         "operationId": "getSiteFileByPathName",
+        "summary": "Get a site file by path",
+        "description": "Returns the details of a file in the published deploy. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.",
         "tags": [
           "file"
         ],
@@ -4010,6 +4074,13 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
             }
           }
         ],
@@ -4071,6 +4142,7 @@
     "/purge": {
       "post": {
         "operationId": "purgeCache",
+        "summary": "Purge cached content",
         "description": "Purges cached content from Netlify's CDN. Supports purging by Cache-Tag.",
         "tags": [
           "purge"
@@ -4101,7 +4173,7 @@
         },
         "responses": {
           "202": {
-            "description": "OK"
+            "description": "Accepted. The purge is queued and propagates across the CDN asynchronously. The response has no body and there is no status resource to poll for completion."
           },
           "400": {
             "description": "Invalid request parameters"
@@ -4125,6 +4197,7 @@
       ],
       "get": {
         "operationId": "listSiteSnippets",
+        "summary": "List a site's snippets",
         "tags": [
           "snippet"
         ],
@@ -4193,6 +4266,7 @@
       },
       "post": {
         "operationId": "createSiteSnippet",
+        "summary": "Create a snippet",
         "tags": [
           "snippet"
         ],
@@ -4281,6 +4355,7 @@
       ],
       "get": {
         "operationId": "getSiteSnippet",
+        "summary": "Get a snippet",
         "tags": [
           "snippet"
         ],
@@ -4346,6 +4421,7 @@
       },
       "put": {
         "operationId": "updateSiteSnippet",
+        "summary": "Update a snippet",
         "tags": [
           "snippet"
         ],
@@ -4383,6 +4459,7 @@
       },
       "delete": {
         "operationId": "deleteSiteSnippet",
+        "summary": "Delete a snippet",
         "tags": [
           "snippet"
         ],
@@ -4429,6 +4506,7 @@
       ],
       "get": {
         "operationId": "getSiteMetadata",
+        "summary": "Get a site's metadata",
         "tags": [
           "metadata"
         ],
@@ -4470,6 +4548,7 @@
       },
       "put": {
         "operationId": "updateSiteMetadata",
+        "summary": "Update a site's metadata",
         "tags": [
           "metadata"
         ],
@@ -4519,6 +4598,7 @@
       ],
       "get": {
         "operationId": "listSiteBuildHooks",
+        "summary": "List a site's build hooks",
         "tags": [
           "buildHook"
         ],
@@ -4584,6 +4664,7 @@
       },
       "post": {
         "operationId": "createSiteBuildHook",
+        "summary": "Create a build hook",
         "tags": [
           "buildHook"
         ],
@@ -4669,6 +4750,7 @@
       ],
       "get": {
         "operationId": "getSiteBuildHook",
+        "summary": "Get a build hook",
         "tags": [
           "buildHook"
         ],
@@ -4731,6 +4813,7 @@
       },
       "put": {
         "operationId": "updateSiteBuildHook",
+        "summary": "Update a build hook",
         "tags": [
           "buildHook"
         ],
@@ -4768,6 +4851,7 @@
       },
       "delete": {
         "operationId": "deleteSiteBuildHook",
+        "summary": "Delete a build hook",
         "tags": [
           "buildHook"
         ],
@@ -4866,6 +4950,7 @@
       ],
       "get": {
         "operationId": "listSiteDeploys",
+        "summary": "List a site's deploys",
         "tags": [
           "deploy"
         ],
@@ -4959,6 +5044,13 @@
                           "type": "string"
                         },
                         "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                      },
+                      "required_server": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                       },
                       "error_message": {
                         "type": "string"
@@ -5071,6 +5163,7 @@
       },
       "post": {
         "operationId": "createSiteDeploy",
+        "summary": "Create a deploy",
         "tags": [
           "deploy"
         ],
@@ -5154,6 +5247,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -5267,6 +5367,7 @@
     "/sites/{site_id}/deploys/{deploy_id}": {
       "get": {
         "operationId": "getSiteDeploy",
+        "summary": "Get a site's deploy",
         "tags": [
           "deploy"
         ],
@@ -5356,6 +5457,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -5467,6 +5575,7 @@
       },
       "put": {
         "operationId": "updateSiteDeploy",
+        "summary": "Update a deploy",
         "tags": [
           "deploy"
         ],
@@ -5566,6 +5675,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -5677,6 +5793,8 @@
       },
       "delete": {
         "operationId": "deleteSiteDeploy",
+        "summary": "Delete a site's deploy",
+        "description": "Marks a deploy for deletion.",
         "tags": [
           "deploy"
         ],
@@ -5731,6 +5849,7 @@
     "/deploys/{deploy_id}/cancel": {
       "post": {
         "operationId": "cancelSiteDeploy",
+        "summary": "Cancel a deploy",
         "tags": [
           "deploy"
         ],
@@ -5812,6 +5931,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -5925,6 +6051,8 @@
     "/sites/{site_id}/deploys/{deploy_id}/restore": {
       "post": {
         "operationId": "restoreSiteDeploy",
+        "summary": "Restore a previous deploy",
+        "description": "Publishes a previous deploy of the site.",
         "tags": [
           "deploy"
         ],
@@ -6014,6 +6142,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -6137,10 +6272,20 @@
       ],
       "get": {
         "operationId": "listSiteBuilds",
+        "summary": "List a site's builds",
         "tags": [
           "build"
         ],
         "parameters": [
+          {
+            "name": "sha",
+            "in": "query",
+            "required": false,
+            "description": "Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)",
+            "schema": {
+              "type": "string"
+            }
+          },
           {
             "name": "page",
             "required": false,
@@ -6222,6 +6367,7 @@
       },
       "post": {
         "operationId": "createSiteBuild",
+        "summary": "Start a build",
         "tags": [
           "build"
         ],
@@ -6246,12 +6392,39 @@
             }
           },
           {
+            "name": "commit_sha",
+            "description": "The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "draft",
+            "description": "Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "name": "image",
             "description": "The build image tag to use for the build",
             "required": false,
             "in": "query",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "name": "review_id",
+            "description": "The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "integer"
             }
           },
           {
@@ -6369,6 +6542,7 @@
       ],
       "get": {
         "operationId": "listSiteDeployedBranches",
+        "summary": "List a site's deployed branches",
         "tags": [
           "deployedBranch"
         ],
@@ -6445,6 +6619,7 @@
       ],
       "put": {
         "operationId": "unlinkSiteRepo",
+        "summary": "Unlink a site's repository",
         "tags": [
           "site"
         ],
@@ -6591,6 +6766,13 @@
                             "type": "string"
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                        },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                         },
                         "error_message": {
                           "type": "string"
@@ -6813,6 +6995,7 @@
       ],
       "put": {
         "operationId": "enableSite",
+        "summary": "Enable a site",
         "tags": [
           "site"
         ],
@@ -6883,6 +7066,7 @@
       ],
       "put": {
         "operationId": "disableSite",
+        "summary": "Disable a site",
         "tags": [
           "site"
         ],
@@ -6941,6 +7125,7 @@
       ],
       "get": {
         "operationId": "getSiteBuild",
+        "summary": "Get a build",
         "tags": [
           "build"
         ],
@@ -7015,6 +7200,7 @@
       ],
       "post": {
         "operationId": "updateSiteBuildLog",
+        "summary": "Add a message to a build log",
         "tags": [
           "buildLogMsg"
         ],
@@ -7085,6 +7271,7 @@
       ],
       "post": {
         "operationId": "notifyBuildStart",
+        "summary": "Mark a build as started",
         "tags": [
           "build"
         ],
@@ -7131,6 +7318,8 @@
       ],
       "get": {
         "operationId": "getAccountBuildStatus",
+        "summary": "Get a team's build status",
+        "description": "Returns the team's counts of active, concurrency-pending, and enqueued builds, and its build minutes usage.",
         "tags": [
           "build"
         ],
@@ -7233,6 +7422,7 @@
       ],
       "get": {
         "operationId": "getDNSForSite",
+        "summary": "Get a site's DNS configuration",
         "tags": [
           "dnsZone"
         ],
@@ -7378,6 +7568,8 @@
       },
       "put": {
         "operationId": "configureDNSForSite",
+        "summary": "Configure a site's DNS",
+        "description": "Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.",
         "tags": [
           "dnsZone"
         ],
@@ -7535,6 +7727,8 @@
       ],
       "put": {
         "operationId": "rollbackSiteDeploy",
+        "summary": "Roll back a site's production deploy",
+        "description": "Rolls back the production deploy to the deploy referenced by its `rollback_id`. Does nothing if the current production deploy has no `rollback_id`.",
         "tags": [
           "deploy"
         ],
@@ -7571,6 +7765,7 @@
     "/deploys/{deploy_id}": {
       "get": {
         "operationId": "getDeploy",
+        "summary": "Get a deploy",
         "tags": [
           "deploy"
         ],
@@ -7652,6 +7847,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -7763,6 +7965,8 @@
       },
       "delete": {
         "operationId": "deleteDeploy",
+        "summary": "Delete a deploy",
+        "description": "Marks a deploy for deletion.",
         "tags": [
           "deploy"
         ],
@@ -7809,6 +8013,7 @@
     "/deploys/{deploy_id}/validations_report": {
       "patch": {
         "operationId": "updateDeployValidations",
+        "summary": "Update a deploy's validations report",
         "tags": [
           "deploy"
         ],
@@ -7885,6 +8090,8 @@
     "/deploys/{deploy_id}/lock": {
       "post": {
         "operationId": "lockDeploy",
+        "summary": "Lock a deploy",
+        "description": "Locks a deploy so that subsequent deploys are built but not published. If the deploy is not the site's published deploy, locking publishes it first. When publishing is gated, the publish and lock are queued and the API responds with 202 Accepted and the deploy; poll `getDeploy` to follow it.",
         "tags": [
           "deploy"
         ],
@@ -7966,6 +8173,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -8079,6 +8293,7 @@
     "/deploys/{deploy_id}/unlock": {
       "post": {
         "operationId": "unlockDeploy",
+        "summary": "Unlock a deploy",
         "tags": [
           "deploy"
         ],
@@ -8160,6 +8375,13 @@
                         "type": "string"
                       },
                       "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                    },
+                    "required_server": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                     },
                     "error_message": {
                       "type": "string"
@@ -8270,9 +8492,171 @@
         }
       }
     },
+    "/deploys/{deploy_id}/files": {
+      "get": {
+        "operationId": "listDeployFiles",
+        "summary": "List a deploy's files",
+        "tags": [
+          "file"
+        ],
+        "parameters": [
+          {
+            "name": "deploy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "sha": {
+                        "type": "string"
+                      },
+                      "mime_type": {
+                        "type": "string"
+                      },
+                      "size": {
+                        "type": "integer",
+                        "format": "int64"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/deploys/{deploy_id}/files/{path}": {
+      "get": {
+        "operationId": "getDeployFileByPathName",
+        "summary": "Get a deploy file by path",
+        "description": "Returns the file's details. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.",
+        "tags": [
+          "file"
+        ],
+        "parameters": [
+          {
+            "name": "deploy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "path",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "raw",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "path": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "mime_type": {
+                      "type": "string"
+                    },
+                    "size": {
+                      "type": "integer",
+                      "format": "int64"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
       "put": {
         "operationId": "uploadDeployFile",
+        "summary": "Upload a deploy file",
         "tags": [
           "file"
         ],
@@ -8362,6 +8746,7 @@
     "/deploys/{deploy_id}/functions/{name}": {
       "put": {
         "operationId": "uploadDeployFunction",
+        "summary": "Upload a deploy function",
         "tags": [
           "function"
         ],
@@ -8472,9 +8857,83 @@
         }
       }
     },
+    "/deploys/{deploy_id}/server/{code_sha}": {
+      "put": {
+        "operationId": "uploadDeployServer",
+        "summary": "Upload a deploy's Netlify Server bundle",
+        "tags": [
+          "deploy"
+        ],
+        "description": "Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy\ndeclared in its `server` property.\n",
+        "parameters": [
+          {
+            "name": "deploy_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "code_sha",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "size",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "X-Nf-Retry-Count",
+            "in": "header",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "$ref": "#/components/requestBodies/uploadDeployFileFileBody"
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/deploys/{deploy_id}/edge_functions/{code_sha}": {
       "put": {
         "operationId": "uploadDeployEdgeFunction",
+        "summary": "Upload a deploy's edge functions bundle",
         "tags": [
           "edgeFunction"
         ],
@@ -8539,6 +8998,7 @@
     "/forms/{form_id}/submissions": {
       "get": {
         "operationId": "listFormSubmissions",
+        "summary": "List a form's submissions",
         "tags": [
           "submission"
         ],
@@ -8653,6 +9113,8 @@
     "/hooks": {
       "get": {
         "operationId": "listHooksBySiteId",
+        "summary": "List a site's outgoing hooks",
+        "description": "Returns the outgoing hooks for a site. Pass `form_id` or `event` to filter the results.",
         "tags": [
           "hook"
         ],
@@ -8661,6 +9123,22 @@
             "name": "site_id",
             "in": "query",
             "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "form_id",
+            "in": "query",
+            "description": "Only return hooks attached to this form.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "event",
+            "in": "query",
+            "description": "Only return hooks for this event name.",
             "schema": {
               "type": "string"
             }
@@ -8735,6 +9213,7 @@
       },
       "post": {
         "operationId": "createHookBySiteId",
+        "summary": "Create an outgoing hook",
         "tags": [
           "hook"
         ],
@@ -8829,6 +9308,7 @@
       ],
       "get": {
         "operationId": "getHook",
+        "summary": "Get an outgoing hook",
         "tags": [
           "hook"
         ],
@@ -8898,6 +9378,7 @@
       },
       "put": {
         "operationId": "updateHook",
+        "summary": "Update an outgoing hook",
         "tags": [
           "hook"
         ],
@@ -8970,6 +9451,7 @@
       },
       "delete": {
         "operationId": "deleteHook",
+        "summary": "Delete an outgoing hook",
         "tags": [
           "hook"
         ],
@@ -8993,6 +9475,8 @@
       ],
       "post": {
         "operationId": "enableHook",
+        "summary": "Re-enable an outgoing hook",
+        "description": "Re-enables an outgoing hook that was disabled after repeated delivery errors.",
         "tags": [
           "hook"
         ],
@@ -9064,8 +9548,20 @@
     "/hooks/types": {
       "get": {
         "operationId": "listHookTypes",
+        "summary": "List outgoing hook types",
+        "description": "Returns the available outgoing hook types. When `site_id` is given, returns only the types available to that site.",
         "tags": [
           "hookType"
+        ],
+        "parameters": [
+          {
+            "name": "site_id",
+            "in": "query",
+            "description": "Only return the hook types available to this site.",
+            "schema": {
+              "type": "string"
+            }
+          }
         ],
         "responses": {
           "200": {
@@ -9127,6 +9623,7 @@
     "/oauth/tickets": {
       "post": {
         "operationId": "createTicket",
+        "summary": "Create an OAuth ticket",
         "tags": [
           "ticket"
         ],
@@ -9255,6 +9752,7 @@
     "/oauth/tickets/{ticket_id}": {
       "get": {
         "operationId": "showTicket",
+        "summary": "Get an OAuth ticket",
         "tags": [
           "ticket"
         ],
@@ -9323,6 +9821,7 @@
     "/oauth/tickets/{ticket_id}/exchange": {
       "post": {
         "operationId": "exchangeTicket",
+        "summary": "Exchange an OAuth ticket for an access token",
         "tags": [
           "accessToken"
         ],
@@ -9394,6 +9893,7 @@
     "/deploy_keys": {
       "get": {
         "operationId": "listDeployKeys",
+        "summary": "List deploy keys",
         "tags": [
           "deployKey"
         ],
@@ -9450,6 +9950,7 @@
       },
       "post": {
         "operationId": "createDeployKey",
+        "summary": "Create a deploy key",
         "tags": [
           "deployKey"
         ],
@@ -9515,6 +10016,7 @@
       ],
       "get": {
         "operationId": "getDeployKey",
+        "summary": "Get a deploy key",
         "tags": [
           "deployKey"
         ],
@@ -9568,6 +10070,7 @@
       },
       "delete": {
         "operationId": "deleteDeployKey",
+        "summary": "Delete a deploy key",
         "tags": [
           "deployKey"
         ],
@@ -9604,6 +10107,7 @@
     "/{account_slug}/sites": {
       "post": {
         "operationId": "createSiteInTeam",
+        "summary": "Create a site in a team",
         "tags": [
           "site"
         ],
@@ -9766,6 +10270,13 @@
                               "type": "string"
                             },
                             "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                          },
+                          "required_server": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                           },
                           "error_message": {
                             "type": "string"
@@ -10177,6 +10688,13 @@
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
                         },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
+                        },
                         "error_message": {
                           "type": "string"
                         },
@@ -10407,6 +10925,7 @@
       },
       "get": {
         "operationId": "listSitesForAccount",
+        "summary": "List a team's sites",
         "tags": [
           "site"
         ],
@@ -10589,6 +11108,13 @@
                               "type": "string"
                             },
                             "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                          },
+                          "required_server": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                           },
                           "error_message": {
                             "type": "string"
@@ -10833,6 +11359,7 @@
       ],
       "get": {
         "operationId": "listMembersForAccount",
+        "summary": "List a team's members",
         "tags": [
           "member"
         ],
@@ -10894,6 +11421,7 @@
       },
       "post": {
         "operationId": "addMemberToAccount",
+        "summary": "Add a member to a team",
         "tags": [
           "member"
         ],
@@ -10999,6 +11527,7 @@
       ],
       "get": {
         "operationId": "getAccountMember",
+        "summary": "Get a team member",
         "tags": [
           "member"
         ],
@@ -11057,6 +11586,7 @@
       },
       "put": {
         "operationId": "updateAccountMember",
+        "summary": "Update a team member",
         "tags": [
           "member"
         ],
@@ -11150,6 +11680,7 @@
       },
       "delete": {
         "operationId": "removeAccountMember",
+        "summary": "Remove a team member",
         "tags": [
           "member"
         ],
@@ -11186,6 +11717,7 @@
     "/billing/payment_methods": {
       "get": {
         "operationId": "listPaymentMethodsForUser",
+        "summary": "List payment methods",
         "tags": [
           "paymentMethod"
         ],
@@ -11268,6 +11800,7 @@
     "/accounts/types": {
       "get": {
         "operationId": "listAccountTypesForUser",
+        "summary": "List plans available for new teams",
         "tags": [
           "accountType"
         ],
@@ -11340,6 +11873,7 @@
     "/accounts": {
       "get": {
         "operationId": "listAccountsForUser",
+        "summary": "List the current user's teams",
         "tags": [
           "accountMembership"
         ],
@@ -11476,6 +12010,7 @@
       },
       "post": {
         "operationId": "createAccount",
+        "summary": "Create a team",
         "tags": [
           "accountMembership"
         ],
@@ -11646,6 +12181,7 @@
       ],
       "get": {
         "operationId": "getAccount",
+        "summary": "Get a team",
         "tags": [
           "accountMembership"
         ],
@@ -11769,6 +12305,7 @@
       },
       "put": {
         "operationId": "updateAccount",
+        "summary": "Update a team",
         "tags": [
           "accountMembership"
         ],
@@ -11924,6 +12461,7 @@
       },
       "delete": {
         "operationId": "cancelAccount",
+        "summary": "Cancel a team",
         "tags": [
           "accountMembership"
         ],
@@ -11970,6 +12508,7 @@
       ],
       "get": {
         "operationId": "listAccountAuditEvents",
+        "summary": "List a team's audit log events",
         "tags": [
           "auditLog"
         ],
@@ -12085,12 +12624,14 @@
     "/agent_runners": {
       "get": {
         "operationId": "listAgentRunners",
+        "summary": "List a site's agent runs",
         "tags": [
           "agentRunner"
         ],
+        "description": "Lists a site's agent runs, most recently active first. Archived runs are left out unless `state` is `archived`.",
         "parameters": [
           {
-            "name": "account_id",
+            "name": "site_id",
             "in": "query",
             "required": true,
             "schema": {
@@ -12098,7 +12639,7 @@
             }
           },
           {
-            "name": "site_id",
+            "name": "account_id",
             "in": "query",
             "required": true,
             "schema": {
@@ -12126,12 +12667,9 @@
           {
             "name": "state",
             "in": "query",
+            "description": "Only runs in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`.",
             "schema": {
-              "type": "string",
-              "enum": [
-                "live",
-                "error"
-              ]
+              "type": "string"
             }
           },
           {
@@ -12156,8 +12694,17 @@
             }
           },
           {
+            "name": "user_id",
+            "in": "query",
+            "description": "Only runs started by this user.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
             "name": "from",
             "in": "query",
+            "description": "Unix timestamp. Only runs created at or after this time.",
             "schema": {
               "type": "integer"
             }
@@ -12165,6 +12712,7 @@
           {
             "name": "to",
             "in": "query",
+            "description": "Unix timestamp. Only runs created before this time.",
             "schema": {
               "type": "integer"
             }
@@ -12190,7 +12738,8 @@
                         "type": "string"
                       },
                       "state": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
                       },
                       "created_at": {
                         "type": "string",
@@ -12220,7 +12769,8 @@
                         "type": "string"
                       },
                       "pr_state": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "One of `open`, `draft`, `merged` or `closed`."
                       },
                       "pr_number": {
                         "type": "integer"
@@ -12232,7 +12782,8 @@
                         "type": "string"
                       },
                       "current_task": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "What the agent is working on in the active session."
                       },
                       "result_diff": {
                         "type": "string"
@@ -12262,11 +12813,19 @@
                         "type": "string",
                         "format": "dateTime"
                       },
+                      "has_result_diff": {
+                        "type": "boolean",
+                        "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                      },
                       "latest_session_deploy_id": {
                         "type": "string"
                       },
                       "latest_session_deploy_url": {
                         "type": "string"
+                      },
+                      "preview_state": {
+                        "type": "string",
+                        "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
                       },
                       "user": {
                         "type": "object",
@@ -12318,6 +12877,7 @@
       },
       "post": {
         "operationId": "createAgentRunner",
+        "summary": "Start an agent run",
         "tags": [
           "agentRunner"
         ],
@@ -12410,7 +12970,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
                     },
                     "created_at": {
                       "type": "string",
@@ -12440,7 +13001,8 @@
                       "type": "string"
                     },
                     "pr_state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
                     },
                     "pr_number": {
                       "type": "integer"
@@ -12452,7 +13014,8 @@
                       "type": "string"
                     },
                     "current_task": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
                     },
                     "result_diff": {
                       "type": "string"
@@ -12482,11 +13045,19 @@
                       "type": "string",
                       "format": "dateTime"
                     },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
                     "latest_session_deploy_id": {
                       "type": "string"
                     },
                     "latest_session_deploy_url": {
                       "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
                     },
                     "user": {
                       "type": "object",
@@ -12542,10 +13113,412 @@
         }
       }
     },
+    "/sites/{site_id}/agent_runners": {
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "description": "The site's ID or one of its hostnames.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "createSiteAgentRunner",
+        "summary": "Start an agent run on a site",
+        "tags": [
+          "agentRunner"
+        ],
+        "description": "Starts an agent run on the site.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "prompt"
+                ],
+                "properties": {
+                  "prompt": {
+                    "type": "string"
+                  },
+                  "branch": {
+                    "type": "string",
+                    "description": "Branch to start from. Defaults to the site's production branch."
+                  },
+                  "deploy_id": {
+                    "type": "string",
+                    "description": "Deploy to start from. Takes precedence over `branch`."
+                  },
+                  "agent": {
+                    "type": "string",
+                    "description": "Agent to run, for example `claude` or `codex`."
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "Model for the agent to use. Omit to let Netlify choose."
+                  },
+                  "effort": {
+                    "type": "string",
+                    "enum": [
+                      "low",
+                      "medium",
+                      "high"
+                    ],
+                    "description": "Reasoning effort. Omit to let the agent decide."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "ask"
+                    ],
+                    "description": "`normal` (the default) changes code; `ask` answers questions without changing code."
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "parent_agent_runner_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "done_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "result_branch": {
+                      "type": "string"
+                    },
+                    "pr_url": {
+                      "type": "string"
+                    },
+                    "pr_branch": {
+                      "type": "string"
+                    },
+                    "pr_state": {
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
+                    },
+                    "pr_number": {
+                      "type": "integer"
+                    },
+                    "pr_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "pr_error": {
+                      "type": "string"
+                    },
+                    "current_task": {
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
+                    },
+                    "result_diff": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_error": {
+                      "type": "string"
+                    },
+                    "merge_commit_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "base_deploy_id": {
+                      "type": "string"
+                    },
+                    "attached_file_keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "active_session_created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
+                    "latest_session_deploy_id": {
+                      "type": "string"
+                    },
+                    "latest_session_deploy_url": {
+                      "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "full_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`prompt_required` or `invalid_request`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`plan_not_eligible` or `ai_credit_limit_disabled`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The site or deploy wasn't found (`deploy_not_found`), the deploy's files are no longer available (`deploy_zip_unavailable`), or agent runners aren't enabled for the site.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`deploy_zip_unavailable`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`concurrency_limit_reached`, `ai_credit_limit_exceeded` or `ai_credit_limit_reached`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/agent_runners/upload_url": {
       "post": {
         "x-internal": true,
         "operationId": "createAgentRunnerUploadUrl",
+        "summary": "Create an upload URL for agent run files",
+        "description": "Returns a presigned URL for uploading a file that agent run sessions can use, and the file's storage key.",
         "tags": [
           "agentRunner"
         ],
@@ -12577,7 +13550,28 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "upload_url",
+                    "file_key"
+                  ],
+                  "properties": {
+                    "upload_url": {
+                      "type": "string",
+                      "description": "Presigned URL to upload the file to with a PUT request. Expires after one hour."
+                    },
+                    "file_key": {
+                      "type": "string",
+                      "description": "Storage key of the uploaded file."
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request"
@@ -12624,6 +13618,7 @@
       ],
       "get": {
         "operationId": "getAgentRunner",
+        "summary": "Get an agent run",
         "tags": [
           "agentRunner"
         ],
@@ -12645,7 +13640,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
                     },
                     "created_at": {
                       "type": "string",
@@ -12675,7 +13671,8 @@
                       "type": "string"
                     },
                     "pr_state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
                     },
                     "pr_number": {
                       "type": "integer"
@@ -12687,7 +13684,8 @@
                       "type": "string"
                     },
                     "current_task": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
                     },
                     "result_diff": {
                       "type": "string"
@@ -12717,11 +13715,19 @@
                       "type": "string",
                       "format": "dateTime"
                     },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
                     "latest_session_deploy_id": {
                       "type": "string"
                     },
                     "latest_session_deploy_url": {
                       "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
                     },
                     "user": {
                       "type": "object",
@@ -12772,6 +13778,7 @@
       },
       "patch": {
         "operationId": "updateAgentRunner",
+        "summary": "Update an agent run",
         "tags": [
           "agentRunner"
         ],
@@ -12793,7 +13800,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
                     },
                     "created_at": {
                       "type": "string",
@@ -12823,7 +13831,8 @@
                       "type": "string"
                     },
                     "pr_state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
                     },
                     "pr_number": {
                       "type": "integer"
@@ -12835,7 +13844,8 @@
                       "type": "string"
                     },
                     "current_task": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
                     },
                     "result_diff": {
                       "type": "string"
@@ -12865,11 +13875,19 @@
                       "type": "string",
                       "format": "dateTime"
                     },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
                     "latest_session_deploy_id": {
                       "type": "string"
                     },
                     "latest_session_deploy_url": {
                       "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
                     },
                     "user": {
                       "type": "object",
@@ -12920,17 +13938,153 @@
       },
       "delete": {
         "operationId": "deleteAgentRunner",
+        "summary": "Stop an agent run (alias)",
         "tags": [
-          "agentRunner"
+          "hiddenAgentRunner"
         ],
+        "description": "Same as `POST /agent_runners/{agent_runner_id}/stop`. Doesn't delete the run.",
         "responses": {
           "202": {
-            "description": "Accepted"
+            "description": "Accepted. Same behavior as `stopAgentRunner`: the response has no body, the run's active sessions are set to `cancelled` before it returns, and the sandbox shuts down in the background. To confirm, poll `getAgentRunnerSession` (`GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}`) and check that `state` is `cancelled`."
           },
           "default": {
             "description": "error",
             "content": {
               "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent_runners/{agent_runner_id}/stop": {
+      "parameters": [
+        {
+          "name": "agent_runner_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "stopAgentRunner",
+        "summary": "Stop an agent run",
+        "tags": [
+          "agentRunner"
+        ],
+        "description": "Stops the run's active session. Stopping happens in the background.",
+        "responses": {
+          "202": {
+            "description": "Accepted. The response has no body. The run's active sessions are set to `cancelled` before this returns, and the sandbox shuts down in the background. To confirm, poll `getAgentRunnerSession` (`GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}`) and check that `state` is `cancelled`."
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent_runners/{agent_runner_id}/diff": {
+      "parameters": [
+        {
+          "name": "agent_runner_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getAgentRunnerDiff",
+        "summary": "Get an agent run's diff",
+        "tags": [
+          "agentRunner"
+        ],
+        "description": "Returns the run's changes as a unified diff. With `page`, returns that page of changed files and sets pagination headers.",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "per_page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "strip_binary",
+            "in": "query",
+            "description": "Replace binary file contents with a placeholder, keeping the file headers.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The run has no changes."
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "text/plain": {
                 "schema": {
                   "type": "object",
                   "required": [
@@ -12966,12 +14120,13 @@
       ],
       "post": {
         "operationId": "archiveAgentRunner",
+        "summary": "Archive an agent run",
         "tags": [
           "agentRunner"
         ],
         "responses": {
           "202": {
-            "description": "Accepted"
+            "description": "Accepted. The response has no body. The archive is applied before this returns: `getAgentRunner` (`GET /agent_runners/{agent_runner_id}`) reports `state` as `archived`."
           },
           "404": {
             "description": "Not Found"
@@ -13019,12 +14174,139 @@
       "post": {
         "x-internal": true,
         "operationId": "agentRunnerPullRequest",
+        "summary": "Open a pull request from an agent run",
+        "description": "Queues a pull request for the run's diff (`result_diff`). The pull request is created in the background, so `pr_url` is usually not set yet in the response: `pr_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `pr_url` or `pr_error` is set. Returns 409 if a pull request already exists or is being created, and 422 if the run has no diff, no branch, no GitHub repository or installation, or needs a git sync.",
         "tags": [
           "agentRunner"
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "parent_agent_runner_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "done_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "result_branch": {
+                      "type": "string"
+                    },
+                    "pr_url": {
+                      "type": "string"
+                    },
+                    "pr_branch": {
+                      "type": "string"
+                    },
+                    "pr_state": {
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
+                    },
+                    "pr_number": {
+                      "type": "integer"
+                    },
+                    "pr_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "pr_error": {
+                      "type": "string"
+                    },
+                    "current_task": {
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
+                    },
+                    "result_diff": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_error": {
+                      "type": "string"
+                    },
+                    "merge_commit_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "base_deploy_id": {
+                      "type": "string"
+                    },
+                    "attached_file_keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "active_session_created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
+                    "latest_session_deploy_id": {
+                      "type": "string"
+                    },
+                    "latest_session_deploy_url": {
+                      "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "full_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request"
@@ -13075,6 +14357,8 @@
       "post": {
         "x-internal": true,
         "operationId": "agentRunnerCommitToBranch",
+        "summary": "Commit an agent run's changes to a branch",
+        "description": "Queues a commit of the run's diff to `target_branch`. The commit is made in the background: `merge_commit_is_being_created` is `true` until it finishes. Poll `getAgentRunner` until `merge_commit_sha` or `merge_commit_error` is set.",
         "tags": [
           "agentRunner"
         ],
@@ -13090,7 +14374,132 @@
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "parent_agent_runner_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "done_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "result_branch": {
+                      "type": "string"
+                    },
+                    "pr_url": {
+                      "type": "string"
+                    },
+                    "pr_branch": {
+                      "type": "string"
+                    },
+                    "pr_state": {
+                      "type": "string",
+                      "description": "One of `open`, `draft`, `merged` or `closed`."
+                    },
+                    "pr_number": {
+                      "type": "integer"
+                    },
+                    "pr_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "pr_error": {
+                      "type": "string"
+                    },
+                    "current_task": {
+                      "type": "string",
+                      "description": "What the agent is working on in the active session."
+                    },
+                    "result_diff": {
+                      "type": "string"
+                    },
+                    "sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_sha": {
+                      "type": "string"
+                    },
+                    "merge_commit_error": {
+                      "type": "string"
+                    },
+                    "merge_commit_is_being_created": {
+                      "type": "boolean"
+                    },
+                    "base_deploy_id": {
+                      "type": "string"
+                    },
+                    "attached_file_keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "active_session_created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "has_result_diff": {
+                      "type": "boolean",
+                      "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+                    },
+                    "latest_session_deploy_id": {
+                      "type": "string"
+                    },
+                    "latest_session_deploy_url": {
+                      "type": "string"
+                    },
+                    "preview_state": {
+                      "type": "string",
+                      "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "full_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
           },
           "400": {
             "description": "Bad Request"
@@ -13140,6 +14549,7 @@
       ],
       "get": {
         "operationId": "listAgentRunnerSessions",
+        "summary": "List an agent run's sessions",
         "tags": [
           "agentRunnerSession"
         ],
@@ -13165,17 +14575,15 @@
           {
             "name": "state",
             "in": "query",
+            "description": "Only sessions in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.",
             "schema": {
-              "type": "string",
-              "enum": [
-                "live",
-                "error"
-              ]
+              "type": "string"
             }
           },
           {
             "name": "from",
             "in": "query",
+            "description": "Unix timestamp. Only sessions created at or after this time.",
             "schema": {
               "type": "integer"
             }
@@ -13183,6 +14591,7 @@
           {
             "name": "to",
             "in": "query",
+            "description": "Unix timestamp. Only sessions created before this time.",
             "schema": {
               "type": "integer"
             }
@@ -13219,7 +14628,8 @@
                         "type": "string"
                       },
                       "state": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
                       },
                       "created_at": {
                         "type": "string",
@@ -13232,6 +14642,11 @@
                       "done_at": {
                         "type": "string",
                         "format": "dateTime"
+                      },
+                      "paused_at": {
+                        "type": "string",
+                        "format": "dateTime",
+                        "description": "When the session paused waiting on an interaction. Null once it resumes."
                       },
                       "title": {
                         "type": "string"
@@ -13251,7 +14666,8 @@
                         }
                       },
                       "result": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "The agent's summary of what it did."
                       },
                       "result_diff": {
                         "type": "string"
@@ -13263,10 +14679,60 @@
                         "type": "string"
                       },
                       "deploy_url": {
-                        "type": "string"
+                        "type": "string",
+                        "description": "URL of the session's deploy preview."
                       },
                       "duration": {
                         "type": "integer"
+                      },
+                      "usage": {
+                        "type": "object",
+                        "properties": {
+                          "total_input_tokens": {
+                            "type": "integer"
+                          },
+                          "total_output_tokens": {
+                            "type": "integer"
+                          },
+                          "total_cached_input_tokens": {
+                            "type": "integer"
+                          },
+                          "total_cached_output_tokens": {
+                            "type": "integer"
+                          },
+                          "total_tokens": {
+                            "type": "integer"
+                          },
+                          "total_credits_cost": {
+                            "type": "number",
+                            "description": "Credits the session used."
+                          }
+                        }
+                      },
+                      "interactions": {
+                        "type": "object",
+                        "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+                        "additionalProperties": {
+                          "type": "object",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                            },
+                            "status": {
+                              "type": "string",
+                              "description": "One of `pending`, `answered` or `skipped`."
+                            },
+                            "payload": {
+                              "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                            },
+                            "response": {
+                              "type": "array",
+                              "description": "Answers aligned to `payload`; null entries were skipped.",
+                              "items": {}
+                            }
+                          }
+                        }
                       },
                       "steps": {
                         "type": "array",
@@ -13344,13 +14810,16 @@
       },
       "post": {
         "operationId": "createAgentRunnerSession",
+        "summary": "Start a follow-up agent run session",
         "tags": [
           "agentRunnerSession"
         ],
+        "description": "Starts a follow-up session on the run.",
         "parameters": [
           {
             "name": "prompt",
             "in": "query",
+            "description": "Use the request body instead.",
             "schema": {
               "type": "string"
             }
@@ -13358,6 +14827,7 @@
           {
             "name": "agent",
             "in": "query",
+            "description": "Use the request body instead.",
             "schema": {
               "type": "string"
             }
@@ -13365,6 +14835,7 @@
           {
             "name": "model",
             "in": "query",
+            "description": "Use the request body instead.",
             "schema": {
               "type": "string"
             }
@@ -13372,6 +14843,7 @@
           {
             "name": "file_keys",
             "in": "query",
+            "description": "Use the request body instead.",
             "style": "form",
             "explode": false,
             "schema": {
@@ -13382,6 +14854,36 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "prompt": {
+                    "type": "string",
+                    "description": "What the agent should do. Required."
+                  },
+                  "agent": {
+                    "type": "string"
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "Model for the agent to use. Omit to let Netlify choose."
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "normal",
+                      "ask"
+                    ],
+                    "description": "`normal` (the default) changes code; `ask` answers questions without changing code."
+                  }
+                }
+              }
+            }
+          }
+        },
         "responses": {
           "200": {
             "description": "OK",
@@ -13400,7 +14902,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
                     },
                     "created_at": {
                       "type": "string",
@@ -13413,6 +14916,11 @@
                     "done_at": {
                       "type": "string",
                       "format": "dateTime"
+                    },
+                    "paused_at": {
+                      "type": "string",
+                      "format": "dateTime",
+                      "description": "When the session paused waiting on an interaction. Null once it resumes."
                     },
                     "title": {
                       "type": "string"
@@ -13432,7 +14940,8 @@
                       }
                     },
                     "result": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "The agent's summary of what it did."
                     },
                     "result_diff": {
                       "type": "string"
@@ -13444,10 +14953,60 @@
                       "type": "string"
                     },
                     "deploy_url": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "URL of the session's deploy preview."
                     },
                     "duration": {
                       "type": "integer"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "total_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        },
+                        "total_credits_cost": {
+                          "type": "number",
+                          "description": "Credits the session used."
+                        }
+                      }
+                    },
+                    "interactions": {
+                      "type": "object",
+                      "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "One of `pending`, `answered` or `skipped`."
+                          },
+                          "payload": {
+                            "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                          },
+                          "response": {
+                            "type": "array",
+                            "description": "Answers aligned to `payload`; null entries were skipped.",
+                            "items": {}
+                          }
+                        }
+                      }
                     },
                     "steps": {
                       "type": "array",
@@ -13497,11 +15056,215 @@
               }
             }
           },
+          "400": {
+            "description": "`prompt_required` or `invalid_request`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`plan_not_eligible` or `ai_credit_limit_disabled`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "404": {
-            "description": "Not Found"
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "`active_session_exists` while a session is still running, or `follow_up_unavailable` once the run is publishing or published.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
           },
           "422": {
-            "description": "Unprocessable Entity"
+            "description": "`deploy_zip_unavailable`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`concurrency_limit_reached`, `ai_credit_limit_exceeded` or `ai_credit_limit_reached`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
           },
           "default": {
             "description": "error",
@@ -13550,6 +15313,7 @@
       ],
       "get": {
         "operationId": "getAgentRunnerSession",
+        "summary": "Get an agent run session",
         "tags": [
           "agentRunnerSession"
         ],
@@ -13571,7 +15335,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
                     },
                     "created_at": {
                       "type": "string",
@@ -13584,6 +15349,11 @@
                     "done_at": {
                       "type": "string",
                       "format": "dateTime"
+                    },
+                    "paused_at": {
+                      "type": "string",
+                      "format": "dateTime",
+                      "description": "When the session paused waiting on an interaction. Null once it resumes."
                     },
                     "title": {
                       "type": "string"
@@ -13603,7 +15373,8 @@
                       }
                     },
                     "result": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "The agent's summary of what it did."
                     },
                     "result_diff": {
                       "type": "string"
@@ -13615,10 +15386,60 @@
                       "type": "string"
                     },
                     "deploy_url": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "URL of the session's deploy preview."
                     },
                     "duration": {
                       "type": "integer"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "total_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        },
+                        "total_credits_cost": {
+                          "type": "number",
+                          "description": "Credits the session used."
+                        }
+                      }
+                    },
+                    "interactions": {
+                      "type": "object",
+                      "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "One of `pending`, `answered` or `skipped`."
+                          },
+                          "payload": {
+                            "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                          },
+                          "response": {
+                            "type": "array",
+                            "description": "Answers aligned to `payload`; null entries were skipped.",
+                            "items": {}
+                          }
+                        }
+                      }
                     },
                     "steps": {
                       "type": "array",
@@ -13695,6 +15516,7 @@
       },
       "patch": {
         "operationId": "updateAgentRunnerSession",
+        "summary": "Update an agent run session",
         "tags": [
           "agentRunnerSession"
         ],
@@ -13725,7 +15547,8 @@
                       "type": "string"
                     },
                     "state": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
                     },
                     "created_at": {
                       "type": "string",
@@ -13738,6 +15561,11 @@
                     "done_at": {
                       "type": "string",
                       "format": "dateTime"
+                    },
+                    "paused_at": {
+                      "type": "string",
+                      "format": "dateTime",
+                      "description": "When the session paused waiting on an interaction. Null once it resumes."
                     },
                     "title": {
                       "type": "string"
@@ -13757,7 +15585,8 @@
                       }
                     },
                     "result": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "The agent's summary of what it did."
                     },
                     "result_diff": {
                       "type": "string"
@@ -13769,10 +15598,60 @@
                       "type": "string"
                     },
                     "deploy_url": {
-                      "type": "string"
+                      "type": "string",
+                      "description": "URL of the session's deploy preview."
                     },
                     "duration": {
                       "type": "integer"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "total_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        },
+                        "total_credits_cost": {
+                          "type": "number",
+                          "description": "Credits the session used."
+                        }
+                      }
+                    },
+                    "interactions": {
+                      "type": "object",
+                      "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "One of `pending`, `answered` or `skipped`."
+                          },
+                          "payload": {
+                            "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                          },
+                          "response": {
+                            "type": "array",
+                            "description": "Answers aligned to `payload`; null entries were skipped.",
+                            "items": {}
+                          }
+                        }
+                      }
                     },
                     "steps": {
                       "type": "array",
@@ -13849,12 +15728,431 @@
       },
       "delete": {
         "operationId": "deleteAgentRunnerSession",
+        "summary": "Stop an agent run session (alias)",
+        "tags": [
+          "hiddenAgentRunner"
+        ],
+        "description": "Same as `POST /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop`. Doesn't delete the session.",
+        "responses": {
+          "202": {
+            "description": "Accepted. Same behavior as `stopAgentRunnerSession`: the response has no body, the session is set to `cancelled` before it returns, and the sandbox shuts down in the background. To confirm, poll `getAgentRunnerSession` (`GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}`) and check that `state` is `cancelled`."
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop": {
+      "parameters": [
+        {
+          "name": "agent_runner_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "agent_runner_session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "stopAgentRunnerSession",
+        "summary": "Stop an agent run session",
         "tags": [
           "agentRunnerSession"
         ],
+        "description": "Stops the session. Stopping happens in the background.",
         "responses": {
           "202": {
-            "description": "Accepted"
+            "description": "Accepted. The response has no body. The session is set to `cancelled` before this returns, and the sandbox shuts down in the background. To confirm, poll `getAgentRunnerSession` (`GET /agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}`) and check that `state` is `cancelled`."
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers": {
+      "parameters": [
+        {
+          "name": "agent_runner_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "agent_runner_session_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "answerAgentRunnerSession",
+        "summary": "Answer an agent run session's pending interaction",
+        "tags": [
+          "agentRunnerSession"
+        ],
+        "description": "Answers or skips a pending interaction and resumes the session. A session waiting on an interaction is in the `await_input` state.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "refId"
+                ],
+                "properties": {
+                  "refId": {
+                    "type": "string",
+                    "description": "Key of the pending interaction in the session's `interactions`."
+                  },
+                  "response": {
+                    "type": "array",
+                    "description": "One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.",
+                    "items": {}
+                  },
+                  "skipped": {
+                    "type": "boolean",
+                    "description": "Skip the whole interaction instead of answering it."
+                  },
+                  "instruction": {
+                    "type": "string",
+                    "description": "Instruction for the agent when skipping."
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "agent_runner_id": {
+                      "type": "string"
+                    },
+                    "dev_server_id": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string",
+                      "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "done_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "paused_at": {
+                      "type": "string",
+                      "format": "dateTime",
+                      "description": "When the session paused waiting on an interaction. Null once it resumes."
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "prompt": {
+                      "type": "string"
+                    },
+                    "agent_config": {
+                      "type": "object",
+                      "properties": {
+                        "agent": {
+                          "type": "string"
+                        },
+                        "model": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "result": {
+                      "type": "string",
+                      "description": "The agent's summary of what it did."
+                    },
+                    "result_diff": {
+                      "type": "string"
+                    },
+                    "commit_sha": {
+                      "type": "string"
+                    },
+                    "deploy_id": {
+                      "type": "string"
+                    },
+                    "deploy_url": {
+                      "type": "string",
+                      "description": "URL of the session's deploy preview."
+                    },
+                    "duration": {
+                      "type": "integer"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "total_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_input_tokens": {
+                          "type": "integer"
+                        },
+                        "total_cached_output_tokens": {
+                          "type": "integer"
+                        },
+                        "total_tokens": {
+                          "type": "integer"
+                        },
+                        "total_credits_cost": {
+                          "type": "number",
+                          "description": "Credits the session used."
+                        }
+                      }
+                    },
+                    "interactions": {
+                      "type": "object",
+                      "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+                      "additionalProperties": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "One of `pending`, `answered` or `skipped`."
+                          },
+                          "payload": {
+                            "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                          },
+                          "response": {
+                            "type": "array",
+                            "description": "Answers aligned to `payload`; null entries were skipped.",
+                            "items": {}
+                          }
+                        }
+                      }
+                    },
+                    "steps": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "title": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "user": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "full_name": {
+                          "type": "string"
+                        },
+                        "email": {
+                          "type": "string"
+                        },
+                        "avatar_url": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "attached_file_keys": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "result_zip_file_name": {
+                      "type": "string"
+                    },
+                    "is_published": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "`ref_id_required`, `invalid_response`, or `interaction_can_only_be_skipped` when answering an `authorization` or `setup_request` interaction.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "`interaction_not_found` or `interaction_not_pending`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "`concurrency_limit_reached`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "message"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "integer",
+                          "format": "int64"
+                        },
+                        "message": {
+                          "type": "string",
+                          "nullable": false
+                        }
+                      }
+                    },
+                    {
+                      "properties": {
+                        "error_code": {
+                          "type": "string",
+                          "description": "Machine-readable reason. Each operation lists the codes it can return."
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
           },
           "default": {
             "description": "error",
@@ -13895,6 +16193,7 @@
       ],
       "get": {
         "operationId": "listFormSubmission",
+        "summary": "Get a form submission",
         "tags": [
           "submission"
         ],
@@ -14006,6 +16305,7 @@
       },
       "delete": {
         "operationId": "deleteSubmission",
+        "summary": "Delete a form submission",
         "tags": [
           "submission"
         ],
@@ -14052,6 +16352,7 @@
       ],
       "get": {
         "operationId": "listServiceInstancesForSite",
+        "summary": "List a site's add-on instances",
         "tags": [
           "serviceInstance"
         ],
@@ -14159,6 +16460,7 @@
       ],
       "post": {
         "operationId": "createServiceInstance",
+        "summary": "Create an add-on instance",
         "tags": [
           "serviceInstance"
         ],
@@ -14274,6 +16576,7 @@
       ],
       "get": {
         "operationId": "showServiceInstance",
+        "summary": "Get an add-on instance",
         "tags": [
           "serviceInstance"
         ],
@@ -14358,6 +16661,7 @@
       },
       "put": {
         "operationId": "updateServiceInstance",
+        "summary": "Update an add-on instance",
         "tags": [
           "serviceInstance"
         ],
@@ -14395,12 +16699,294 @@
       },
       "delete": {
         "operationId": "deleteServiceInstance",
+        "summary": "Delete an add-on instance",
         "tags": [
           "serviceInstance"
         ],
         "responses": {
           "204": {
             "description": "Deleted"
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sites/{site_id}/identity/{identity_id}/users/{user_id}": {
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "identity_id",
+          "in": "path",
+          "required": true,
+          "description": "The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.",
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "user_id",
+          "in": "path",
+          "required": true,
+          "description": "The Identity user's UUID.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getIdentityUser",
+        "summary": "Get an Identity user",
+        "description": "Returns one Identity user by ID. Agent runner tokens receive only the user's ID, email, confirmation, invitation, sign-in, password-reset and email-change timestamps, and the `provider` and `roles` fields of `app_metadata`.",
+        "tags": [
+          "identityUser"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "aud": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "confirmed_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "invited_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "confirmation_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "recovery_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "email_change_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "last_sign_in_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "app_metadata": {
+                      "type": "object",
+                      "properties": {
+                        "provider": {
+                          "type": "string"
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "user_metadata": {
+                      "type": "object"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "message"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "format": "int64"
+                    },
+                    "message": {
+                      "type": "string",
+                      "nullable": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sites/{site_id}/identity/{identity_id}/users/lookup": {
+      "parameters": [
+        {
+          "name": "site_id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string"
+          }
+        },
+        {
+          "name": "identity_id",
+          "in": "path",
+          "required": true,
+          "description": "The site's Identity instance ID, returned as `identity_instance_id` by `getSite`.",
+          "schema": {
+            "type": "string"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "lookupIdentityUser",
+        "summary": "Look up an Identity user by email",
+        "description": "Returns the one Identity user with this exact email. Matching ignores case and trailing spaces. Partial matches and pagination are not supported, and an unknown email returns 404. Agent runner tokens receive the same restricted fields as `getIdentityUser`.",
+        "tags": [
+          "identityUser"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "aud": {
+                      "type": "string"
+                    },
+                    "role": {
+                      "type": "string"
+                    },
+                    "confirmed_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "invited_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "confirmation_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "recovery_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "email_change_sent_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "last_sign_in_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "app_metadata": {
+                      "type": "object",
+                      "properties": {
+                        "provider": {
+                          "type": "string"
+                        },
+                        "roles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "user_metadata": {
+                      "type": "object"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    }
+                  }
+                }
+              }
+            }
           },
           "default": {
             "description": "error",
@@ -14440,6 +17026,7 @@
       ],
       "get": {
         "operationId": "getServices",
+        "summary": "List add-on services",
         "tags": [
           "service"
         ],
@@ -14548,6 +17135,7 @@
       ],
       "get": {
         "operationId": "showService",
+        "summary": "Get an add-on service",
         "tags": [
           "service"
         ],
@@ -14653,6 +17241,7 @@
       ],
       "get": {
         "operationId": "showServiceManifest",
+        "summary": "Get an add-on service's manifest",
         "tags": [
           "service"
         ],
@@ -14696,6 +17285,7 @@
     "/user": {
       "get": {
         "operationId": "getCurrentUser",
+        "summary": "Get the current user",
         "tags": [
           "user"
         ],
@@ -14795,6 +17385,7 @@
       ],
       "post": {
         "operationId": "createSplitTest",
+        "summary": "Create a split test",
         "tags": [
           "splitTest"
         ],
@@ -14874,6 +17465,7 @@
       },
       "get": {
         "operationId": "getSplitTests",
+        "summary": "List a site's split tests",
         "tags": [
           "splitTest"
         ],
@@ -14973,6 +17565,7 @@
       ],
       "put": {
         "operationId": "updateSplitTest",
+        "summary": "Update a split test",
         "tags": [
           "splitTest"
         ],
@@ -15052,6 +17645,7 @@
       },
       "get": {
         "operationId": "getSplitTest",
+        "summary": "Get a split test",
         "tags": [
           "splitTest"
         ],
@@ -15148,6 +17742,7 @@
       ],
       "post": {
         "operationId": "enableSplitTest",
+        "summary": "Publish a split test",
         "tags": [
           "splitTest"
         ],
@@ -15202,6 +17797,7 @@
       ],
       "post": {
         "operationId": "disableSplitTest",
+        "summary": "Unpublish a split test",
         "tags": [
           "splitTest"
         ],
@@ -15238,6 +17834,7 @@
     "/dns_zones": {
       "post": {
         "operationId": "createDnsZone",
+        "summary": "Create a DNS zone",
         "tags": [
           "dnsZone"
         ],
@@ -15401,6 +17998,8 @@
       },
       "get": {
         "operationId": "getDnsZones",
+        "summary": "List DNS zones",
+        "description": "Returns the DNS zones for the team given by `account_slug`, or all DNS zones the current user can access.",
         "tags": [
           "dnsZone"
         ],
@@ -15568,6 +18167,7 @@
       ],
       "get": {
         "operationId": "getDnsZone",
+        "summary": "Get a DNS zone",
         "tags": [
           "dnsZone"
         ],
@@ -15710,6 +18310,7 @@
       },
       "delete": {
         "operationId": "deleteDnsZone",
+        "summary": "Delete a DNS zone",
         "tags": [
           "dnsZone"
         ],
@@ -15783,6 +18384,7 @@
       ],
       "put": {
         "operationId": "transferDnsZone",
+        "summary": "Transfer a DNS zone to another team",
         "tags": [
           "dnsZone"
         ],
@@ -15937,6 +18539,7 @@
       ],
       "get": {
         "operationId": "getDnsRecords",
+        "summary": "List a DNS zone's records",
         "tags": [
           "dnsZone"
         ],
@@ -16018,6 +18621,7 @@
       },
       "post": {
         "operationId": "createDnsRecord",
+        "summary": "Create a DNS record",
         "tags": [
           "dnsZone"
         ],
@@ -16160,6 +18764,7 @@
       ],
       "get": {
         "operationId": "getIndividualDnsRecord",
+        "summary": "Get a DNS record",
         "tags": [
           "dnsZone"
         ],
@@ -16238,6 +18843,7 @@
       },
       "delete": {
         "operationId": "deleteDnsRecord",
+        "summary": "Delete a DNS record",
         "tags": [
           "dnsZone"
         ],
@@ -16284,6 +18890,7 @@
       ],
       "get": {
         "operationId": "listSiteDevServers",
+        "summary": "List a site's dev servers",
         "tags": [
           "devServer"
         ],
@@ -16392,6 +18999,7 @@
       },
       "post": {
         "operationId": "createSiteDevServer",
+        "summary": "Start a dev server",
         "tags": [
           "devServer"
         ],
@@ -16489,6 +19097,8 @@
       },
       "delete": {
         "operationId": "deleteSiteDevServers",
+        "summary": "Stop a branch's dev servers",
+        "description": "Stops all dev servers for a branch. Stopping happens in the background.",
         "tags": [
           "devServer"
         ],
@@ -16503,7 +19113,7 @@
         ],
         "responses": {
           "202": {
-            "description": "OK"
+            "description": "Accepted. The response has no body. The branch's active dev servers are set to `stopping` before this returns and shut down in the background. Poll `getSiteDevServer` (`GET /sites/{site_id}/dev_servers/{dev_server_id}`) or `listSiteDevServers` (`GET /sites/{site_id}/dev_servers`) until `state` is `done` (or `error`)."
           },
           "default": {
             "description": "error",
@@ -16552,6 +19162,7 @@
       ],
       "get": {
         "operationId": "getSiteDevServer",
+        "summary": "Get a dev server",
         "tags": [
           "devServer"
         ],
@@ -16635,12 +19246,64 @@
       "post": {
         "x-internal": true,
         "operationId": "markDevServerActivity",
+        "summary": "Record dev server activity",
         "tags": [
           "devServer"
         ],
         "responses": {
           "200": {
-            "description": "OK"
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "site_id": {
+                      "type": "string"
+                    },
+                    "branch": {
+                      "type": "string"
+                    },
+                    "url": {
+                      "type": "string"
+                    },
+                    "state": {
+                      "type": "string"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "starting_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "error_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "live_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "done_at": {
+                      "type": "string",
+                      "format": "dateTime"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -16666,6 +19329,7 @@
       ],
       "post": {
         "operationId": "updateDevServerState",
+        "summary": "Update a dev server's state",
         "tags": [
           "devServer"
         ],
@@ -16773,6 +19437,7 @@
       ],
       "get": {
         "operationId": "listSiteDevServerHooks",
+        "summary": "List a site's dev server hooks",
         "tags": [
           "devServerHook"
         ],
@@ -16845,6 +19510,7 @@
       },
       "post": {
         "operationId": "createSiteDevServerHook",
+        "summary": "Create a dev server hook",
         "tags": [
           "devServerHook"
         ],
@@ -16937,6 +19603,7 @@
       ],
       "get": {
         "operationId": "getSiteDevServerHook",
+        "summary": "Get a dev server hook",
         "tags": [
           "devServerHook"
         ],
@@ -17006,6 +19673,7 @@
       },
       "put": {
         "operationId": "updateSiteDevServerHook",
+        "summary": "Update a dev server hook",
         "tags": [
           "devServerHook"
         ],
@@ -17043,6 +19711,7 @@
       },
       "delete": {
         "operationId": "deleteSiteDevServerHook",
+        "summary": "Delete a dev server hook",
         "tags": [
           "devServerHook"
         ],
@@ -17090,6 +19759,7 @@
       "get": {
         "x-internal": true,
         "operationId": "listSiteAgentRunnerHooks",
+        "summary": "List a site's agent runner hooks",
         "tags": [
           "agentRunnerHook"
         ],
@@ -17165,6 +19835,7 @@
       "post": {
         "x-internal": true,
         "operationId": "createSiteAgentRunnerHook",
+        "summary": "Create an agent runner hook",
         "tags": [
           "agentRunnerHook"
         ],
@@ -17271,6 +19942,7 @@
       "get": {
         "x-internal": true,
         "operationId": "getSiteAgentRunnerHook",
+        "summary": "Get an agent runner hook",
         "tags": [
           "agentRunnerHook"
         ],
@@ -17343,6 +20015,7 @@
       "put": {
         "x-internal": true,
         "operationId": "updateSiteAgentRunnerHook",
+        "summary": "Update an agent runner hook",
         "tags": [
           "agentRunnerHook"
         ],
@@ -17381,6 +20054,7 @@
       "delete": {
         "x-internal": true,
         "operationId": "deleteSiteAgentRunnerHook",
+        "summary": "Delete an agent runner hook",
         "tags": [
           "agentRunnerHook"
         ],
@@ -17417,6 +20091,7 @@
     "/ai-gateway/providers": {
       "get": {
         "operationId": "getAIGatewayProviders",
+        "summary": "List AI Gateway providers and models",
         "tags": [
           "aiGateway"
         ],
@@ -17493,6 +20168,7 @@
       ],
       "get": {
         "operationId": "getAIGatewayToken",
+        "summary": "Get a site's AI Gateway token",
         "tags": [
           "aiGateway"
         ],
@@ -17566,6 +20242,7 @@
       ],
       "get": {
         "operationId": "getAccountAIGatewayToken",
+        "summary": "Get a team's AI Gateway token",
         "tags": [
           "aiGateway"
         ],
@@ -17638,6 +20315,7 @@
       ],
       "post": {
         "operationId": "createSiteDatabase",
+        "summary": "Create a site database",
         "tags": [
           "database"
         ],
@@ -17720,6 +20398,7 @@
       },
       "get": {
         "operationId": "getSiteDatabase",
+        "summary": "Get a site database",
         "tags": [
           "database"
         ],
@@ -17783,6 +20462,7 @@
       },
       "delete": {
         "operationId": "deleteSiteDatabase",
+        "summary": "Delete a site database",
         "tags": [
           "database"
         ],
@@ -17830,6 +20510,7 @@
       ],
       "post": {
         "operationId": "createSiteDatabaseBranch",
+        "summary": "Create a database branch",
         "tags": [
           "database"
         ],
@@ -17947,6 +20628,7 @@
       ],
       "get": {
         "operationId": "listSiteDatabaseBranches",
+        "summary": "List database branches",
         "tags": [
           "database"
         ],
@@ -18105,6 +20787,7 @@
       ],
       "get": {
         "operationId": "getSiteDatabaseBranch",
+        "summary": "Get a database branch",
         "tags": [
           "database"
         ],
@@ -18176,6 +20859,7 @@
       },
       "delete": {
         "operationId": "deleteSiteDatabaseBranch",
+        "summary": "Delete a database branch",
         "tags": [
           "database"
         ],
@@ -18232,6 +20916,7 @@
       ],
       "post": {
         "operationId": "resetSiteDatabaseBranch",
+        "summary": "Reset a database branch",
         "tags": [
           "database"
         ],
@@ -18355,6 +21040,7 @@
       ],
       "put": {
         "operationId": "setSiteDatabaseBranchComputeSettings",
+        "summary": "Set a database branch's compute settings",
         "tags": [
           "database"
         ],
@@ -18433,6 +21119,7 @@
       ],
       "put": {
         "operationId": "setSiteDatabaseComputeSettings",
+        "summary": "Set database compute settings",
         "tags": [
           "database"
         ],
@@ -18499,6 +21186,7 @@
       },
       "get": {
         "operationId": "getSiteDatabaseComputeSettings",
+        "summary": "Get database compute settings",
         "tags": [
           "database"
         ],
@@ -18562,6 +21250,7 @@
       },
       "delete": {
         "operationId": "clearSiteDatabaseComputeSettings",
+        "summary": "Reset database compute settings to defaults",
         "tags": [
           "database"
         ],
@@ -18612,6 +21301,7 @@
       ],
       "get": {
         "operationId": "listSiteDatabaseMigrations",
+        "summary": "List database migrations",
         "tags": [
           "database"
         ],
@@ -18721,6 +21411,7 @@
       ],
       "get": {
         "operationId": "getSiteDatabaseMigration",
+        "summary": "Get a database migration",
         "tags": [
           "database"
         ],
@@ -18820,6 +21511,7 @@
       ],
       "post": {
         "operationId": "runSiteDatabaseMigrations",
+        "summary": "Run database migrations for a deploy",
         "tags": [
           "database"
         ],
@@ -18889,6 +21581,7 @@
       ],
       "post": {
         "operationId": "createSiteDatabaseSnapshot",
+        "summary": "Create a database snapshot",
         "tags": [
           "database"
         ],
@@ -19023,6 +21716,7 @@
       ],
       "get": {
         "operationId": "listSiteDatabaseSnapshots",
+        "summary": "List database snapshots",
         "tags": [
           "database"
         ],
@@ -19141,6 +21835,7 @@
       ],
       "delete": {
         "operationId": "deleteSiteDatabaseSnapshot",
+        "summary": "Delete a database snapshot",
         "tags": [
           "database"
         ],
@@ -19197,6 +21892,7 @@
       ],
       "post": {
         "operationId": "restoreSiteDatabaseSnapshot",
+        "summary": "Restore a database snapshot",
         "tags": [
           "database"
         ],
@@ -19253,6 +21949,7 @@
           "environmentVariables"
         ],
         "operationId": "getSiteEnvVars",
+        "summary": "List environment variables for a site",
         "parameters": [
           {
             "name": "context_name",
@@ -19491,6 +22188,13 @@
       ]
     },
     {
+      "name": "Agent runners",
+      "tags": [
+        "agentRunner",
+        "agentRunnerSession"
+      ]
+    },
+    {
       "name": "Webhooks and notifications",
       "tags": [
         "hook",
@@ -19504,6 +22208,12 @@
       "tags": [
         "service",
         "serviceInstance"
+      ]
+    },
+    {
+      "name": "Identity",
+      "tags": [
+        "identityUser"
       ]
     },
     {
@@ -19645,6 +22355,10 @@
       "x-displayName": "Service instance"
     },
     {
+      "name": "identityUser",
+      "x-displayName": "Identity user"
+    },
+    {
       "name": "function",
       "x-displayName": "Function"
     },
@@ -19675,6 +22389,14 @@
     {
       "name": "devServerHook",
       "x-displayName": "Dev server hook"
+    },
+    {
+      "name": "agentRunner",
+      "x-displayName": "Agent runner"
+    },
+    {
+      "name": "agentRunnerSession",
+      "x-displayName": "Agent runner session"
     },
     {
       "name": "database",
@@ -19745,6 +22467,78 @@
           "application/json": {
             "schema": {
               "type": "object"
+            }
+          }
+        },
+        "required": true
+      },
+      "createHookBySiteIdHook": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "site_id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "object"
+                },
+                "created_at": {
+                  "type": "string",
+                  "format": "dateTime"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "format": "dateTime"
+                },
+                "disabled": {
+                  "type": "boolean"
+                }
+              }
+            }
+          }
+        },
+        "required": true
+      },
+      "createSiteSnippetSnippet": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "format": "int32"
+                },
+                "site_id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "general": {
+                  "type": "string"
+                },
+                "general_position": {
+                  "type": "string"
+                },
+                "goal": {
+                  "type": "string"
+                },
+                "goal_position": {
+                  "type": "string"
+                }
+              }
             }
           }
         },
@@ -19892,6 +22686,13 @@
                             "type": "string"
                           },
                           "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                        },
+                        "required_server": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          },
+                          "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                         },
                         "error_message": {
                           "type": "string"
@@ -20161,78 +22962,6 @@
         },
         "required": true
       },
-      "createHookBySiteIdHook": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "string"
-                },
-                "site_id": {
-                  "type": "string"
-                },
-                "type": {
-                  "type": "string"
-                },
-                "event": {
-                  "type": "string"
-                },
-                "data": {
-                  "type": "object"
-                },
-                "created_at": {
-                  "type": "string",
-                  "format": "dateTime"
-                },
-                "updated_at": {
-                  "type": "string",
-                  "format": "dateTime"
-                },
-                "disabled": {
-                  "type": "boolean"
-                }
-              }
-            }
-          }
-        },
-        "required": true
-      },
-      "createSiteSnippetSnippet": {
-        "content": {
-          "application/json": {
-            "schema": {
-              "type": "object",
-              "properties": {
-                "id": {
-                  "type": "integer",
-                  "format": "int32"
-                },
-                "site_id": {
-                  "type": "string"
-                },
-                "title": {
-                  "type": "string"
-                },
-                "general": {
-                  "type": "string"
-                },
-                "general_position": {
-                  "type": "string"
-                },
-                "goal": {
-                  "type": "string"
-                },
-                "goal_position": {
-                  "type": "string"
-                }
-              }
-            }
-          }
-        },
-        "required": true
-      },
       "uploadDeployFileFileBody": {
         "content": {
           "application/octet-stream": {
@@ -20326,6 +23055,119 @@
                 "edge_functions": {
                   "type": "object",
                   "description": "A hash mapping edge-function bundle formats to the code_sha of each bundle. The\nresponse's required_edge_functions lists which of these still need to be uploaded.\n"
+                },
+                "server": {
+                  "type": "object",
+                  "description": "The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n",
+                  "required": [
+                    "sha"
+                  ],
+                  "properties": {
+                    "sha": {
+                      "type": "string",
+                      "description": "The SHA256 digest of the server bundle."
+                    },
+                    "region": {
+                      "type": "string",
+                      "description": "Where the server runs. Defaults to the region configured at the site level\nwhen absent.\n"
+                    },
+                    "instance_size": {
+                      "type": "string",
+                      "enum": [
+                        "small",
+                        "medium",
+                        "large"
+                      ],
+                      "description": "The size of the instances the server runs on. A default size is used when\nabsent.\n"
+                    },
+                    "routes": {
+                      "type": "array",
+                      "description": "The paths the server handles.",
+                      "x-omitempty": true,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pattern": {
+                            "type": "string"
+                          },
+                          "literal": {
+                            "type": "string"
+                          },
+                          "expression": {
+                            "type": "string"
+                          },
+                          "methods": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "GET",
+                                "POST",
+                                "PUT",
+                                "PATCH",
+                                "DELETE",
+                                "OPTIONS"
+                              ]
+                            }
+                          },
+                          "prefer_static": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "excluded_routes": {
+                      "type": "array",
+                      "description": "Paths within `routes` that the server does not handle.",
+                      "x-omitempty": true,
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "pattern": {
+                            "type": "string"
+                          },
+                          "literal": {
+                            "type": "string"
+                          },
+                          "expression": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "runtime_version": {
+                      "type": "string",
+                      "description": "The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n"
+                    },
+                    "generator": {
+                      "type": "string",
+                      "description": "The tool that generated the server, such as a framework adapter and its\nversion.\n"
+                    },
+                    "scale": {
+                      "type": "object",
+                      "description": "How many instances of the server run.",
+                      "properties": {
+                        "min": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 0,
+                          "description": "The minimum number of instances the server keeps running. Defaults to 0\nwhen absent.\n",
+                          "nullable": true
+                        },
+                        "max": {
+                          "type": "integer",
+                          "format": "int64",
+                          "minimum": 1,
+                          "description": "The maximum number of instances the server scales to. Defaults to the\nhighest the account's plan allows when absent.\n",
+                          "nullable": true
+                        }
+                      }
+                    },
+                    "sticky_sessions": {
+                      "type": "boolean",
+                      "description": "Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n"
+                    }
+                  }
                 },
                 "function_schedules": {
                   "type": "array",
@@ -21592,6 +24434,13 @@
                 },
                 "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
               },
+              "required_server": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
+              },
               "error_message": {
                 "type": "string"
               },
@@ -21930,6 +24779,13 @@
                       "type": "string"
                     },
                     "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
+                  },
+                  "required_server": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
                   },
                   "error_message": {
                     "type": "string"
@@ -22486,6 +25342,72 @@
           }
         }
       },
+      "identityUser": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "aud": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "confirmed_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "invited_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "confirmation_sent_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "recovery_sent_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "email_change_sent_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "last_sign_in_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "app_metadata": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "type": "string"
+              },
+              "roles": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "user_metadata": {
+            "type": "object"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "dateTime"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "dateTime"
+          }
+        }
+      },
       "hookType": {
         "type": "object",
         "properties": {
@@ -22683,6 +25605,13 @@
             },
             "description": "An array of code_shas for the edge-function bundles that need to be uploaded to\ncomplete the deploy.\n"
           },
+          "required_server": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to\nbe uploaded to complete the deploy. A deploy has at most one server, so this\nholds either nothing or a single digest.\n"
+          },
           "error_message": {
             "type": "string"
           },
@@ -22820,6 +25749,119 @@
           "edge_functions": {
             "type": "object",
             "description": "A hash mapping edge-function bundle formats to the code_sha of each bundle. The\nresponse's required_edge_functions lists which of these still need to be uploaded.\n"
+          },
+          "server": {
+            "type": "object",
+            "description": "The deploy's Netlify Server. A deploy has at most one. The response's\nrequired_server says whether it still needs to be uploaded.\n",
+            "required": [
+              "sha"
+            ],
+            "properties": {
+              "sha": {
+                "type": "string",
+                "description": "The SHA256 digest of the server bundle."
+              },
+              "region": {
+                "type": "string",
+                "description": "Where the server runs. Defaults to the region configured at the site level\nwhen absent.\n"
+              },
+              "instance_size": {
+                "type": "string",
+                "enum": [
+                  "small",
+                  "medium",
+                  "large"
+                ],
+                "description": "The size of the instances the server runs on. A default size is used when\nabsent.\n"
+              },
+              "routes": {
+                "type": "array",
+                "description": "The paths the server handles.",
+                "x-omitempty": true,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pattern": {
+                      "type": "string"
+                    },
+                    "literal": {
+                      "type": "string"
+                    },
+                    "expression": {
+                      "type": "string"
+                    },
+                    "methods": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "GET",
+                          "POST",
+                          "PUT",
+                          "PATCH",
+                          "DELETE",
+                          "OPTIONS"
+                        ]
+                      }
+                    },
+                    "prefer_static": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              },
+              "excluded_routes": {
+                "type": "array",
+                "description": "Paths within `routes` that the server does not handle.",
+                "x-omitempty": true,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pattern": {
+                      "type": "string"
+                    },
+                    "literal": {
+                      "type": "string"
+                    },
+                    "expression": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "runtime_version": {
+                "type": "string",
+                "description": "The runtime version the server was built for, such as `nodejs24.x`. A\ndefault version is used when absent.\n"
+              },
+              "generator": {
+                "type": "string",
+                "description": "The tool that generated the server, such as a framework adapter and its\nversion.\n"
+              },
+              "scale": {
+                "type": "object",
+                "description": "How many instances of the server run.",
+                "properties": {
+                  "min": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "description": "The minimum number of instances the server keeps running. Defaults to 0\nwhen absent.\n",
+                    "nullable": true
+                  },
+                  "max": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 1,
+                    "description": "The maximum number of instances the server scales to. Defaults to the\nhighest the account's plan allows when absent.\n",
+                    "nullable": true
+                  }
+                }
+              },
+              "sticky_sessions": {
+                "type": "boolean",
+                "description": "Whether we send a client's requests back to the instance of the server\nthat served them last, if it's available. Defaults to false when absent.\n"
+              }
+            }
           },
           "function_schedules": {
             "type": "array",
@@ -24086,7 +27128,8 @@
             "type": "string"
           },
           "state": {
-            "type": "string"
+            "type": "string",
+            "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done`, `cancelled` or `archived`."
           },
           "created_at": {
             "type": "string",
@@ -24116,7 +27159,8 @@
             "type": "string"
           },
           "pr_state": {
-            "type": "string"
+            "type": "string",
+            "description": "One of `open`, `draft`, `merged` or `closed`."
           },
           "pr_number": {
             "type": "integer"
@@ -24128,7 +27172,8 @@
             "type": "string"
           },
           "current_task": {
-            "type": "string"
+            "type": "string",
+            "description": "What the agent is working on in the active session."
           },
           "result_diff": {
             "type": "string"
@@ -24158,11 +27203,19 @@
             "type": "string",
             "format": "dateTime"
           },
+          "has_result_diff": {
+            "type": "boolean",
+            "description": "Whether the run has changes, available from `GET /agent_runners/{agent_runner_id}/diff`."
+          },
           "latest_session_deploy_id": {
             "type": "string"
           },
           "latest_session_deploy_url": {
             "type": "string"
+          },
+          "preview_state": {
+            "type": "string",
+            "description": "State of the deploy building the latest preview. Null until that deploy exists; `ready` once the preview is live."
           },
           "user": {
             "type": "object",
@@ -24183,6 +27236,50 @@
           }
         }
       },
+      "agentRunnerSetup": {
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "properties": {
+          "prompt": {
+            "type": "string"
+          },
+          "branch": {
+            "type": "string",
+            "description": "Branch to start from. Defaults to the site's production branch."
+          },
+          "deploy_id": {
+            "type": "string",
+            "description": "Deploy to start from. Takes precedence over `branch`."
+          },
+          "agent": {
+            "type": "string",
+            "description": "Agent to run, for example `claude` or `codex`."
+          },
+          "model": {
+            "type": "string",
+            "description": "Model for the agent to use. Omit to let Netlify choose."
+          },
+          "effort": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "description": "Reasoning effort. Omit to let the agent decide."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "ask"
+            ],
+            "description": "`normal` (the default) changes code; `ask` answers questions without changing code."
+          }
+        }
+      },
       "agentRunnerSession": {
         "type": "object",
         "properties": {
@@ -24196,7 +27293,8 @@
             "type": "string"
           },
           "state": {
-            "type": "string"
+            "type": "string",
+            "description": "One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`."
           },
           "created_at": {
             "type": "string",
@@ -24209,6 +27307,11 @@
           "done_at": {
             "type": "string",
             "format": "dateTime"
+          },
+          "paused_at": {
+            "type": "string",
+            "format": "dateTime",
+            "description": "When the session paused waiting on an interaction. Null once it resumes."
           },
           "title": {
             "type": "string"
@@ -24228,7 +27331,8 @@
             }
           },
           "result": {
-            "type": "string"
+            "type": "string",
+            "description": "The agent's summary of what it did."
           },
           "result_diff": {
             "type": "string"
@@ -24240,10 +27344,60 @@
             "type": "string"
           },
           "deploy_url": {
-            "type": "string"
+            "type": "string",
+            "description": "URL of the session's deploy preview."
           },
           "duration": {
             "type": "integer"
+          },
+          "usage": {
+            "type": "object",
+            "properties": {
+              "total_input_tokens": {
+                "type": "integer"
+              },
+              "total_output_tokens": {
+                "type": "integer"
+              },
+              "total_cached_input_tokens": {
+                "type": "integer"
+              },
+              "total_cached_output_tokens": {
+                "type": "integer"
+              },
+              "total_tokens": {
+                "type": "integer"
+              },
+              "total_credits_cost": {
+                "type": "number",
+                "description": "Credits the session used."
+              }
+            }
+          },
+          "interactions": {
+            "type": "object",
+            "description": "Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+                },
+                "status": {
+                  "type": "string",
+                  "description": "One of `pending`, `answered` or `skipped`."
+                },
+                "payload": {
+                  "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+                },
+                "response": {
+                  "type": "array",
+                  "description": "Answers aligned to `payload`; null entries were skipped.",
+                  "items": {}
+                }
+              }
+            }
           },
           "steps": {
             "type": "array",
@@ -24289,6 +27443,128 @@
             "type": "boolean"
           }
         }
+      },
+      "agentRunnerSessionSetup": {
+        "type": "object",
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "What the agent should do. Required."
+          },
+          "agent": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "description": "Model for the agent to use. Omit to let Netlify choose."
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "normal",
+              "ask"
+            ],
+            "description": "`normal` (the default) changes code; `ask` answers questions without changing code."
+          }
+        }
+      },
+      "agentRunnerSessionUsage": {
+        "type": "object",
+        "properties": {
+          "total_input_tokens": {
+            "type": "integer"
+          },
+          "total_output_tokens": {
+            "type": "integer"
+          },
+          "total_cached_input_tokens": {
+            "type": "integer"
+          },
+          "total_cached_output_tokens": {
+            "type": "integer"
+          },
+          "total_tokens": {
+            "type": "integer"
+          },
+          "total_credits_cost": {
+            "type": "number",
+            "description": "Credits the session used."
+          }
+        }
+      },
+      "agentRunnerSessionInteraction": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "One of `question`, `authorization` or `setup_request`. Only questions can be answered; the others can only be skipped."
+          },
+          "status": {
+            "type": "string",
+            "description": "One of `pending`, `answered` or `skipped`."
+          },
+          "payload": {
+            "description": "For a question, an array of questions, each with `question`, an optional `header`, `multiSelect` and `options` (each with `label` and an optional `description`). For `authorization` and `setup_request`, an object describing the request."
+          },
+          "response": {
+            "type": "array",
+            "description": "Answers aligned to `payload`; null entries were skipped.",
+            "items": {}
+          }
+        }
+      },
+      "agentRunnerSessionAnswer": {
+        "type": "object",
+        "required": [
+          "refId"
+        ],
+        "properties": {
+          "refId": {
+            "type": "string",
+            "description": "Key of the pending interaction in the session's `interactions`."
+          },
+          "response": {
+            "type": "array",
+            "description": "One entry per question in the interaction's `payload`: a string, an array of strings for a multi-select question, or null to skip that question.",
+            "items": {}
+          },
+          "skipped": {
+            "type": "boolean",
+            "description": "Skip the whole interaction instead of answering it."
+          },
+          "instruction": {
+            "type": "string",
+            "description": "Instruction for the agent when skipping."
+          }
+        }
+      },
+      "agentRunnerError": {
+        "allOf": [
+          {
+            "type": "object",
+            "required": [
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "integer",
+                "format": "int64"
+              },
+              "message": {
+                "type": "string",
+                "nullable": false
+              }
+            }
+          },
+          {
+            "properties": {
+              "error_code": {
+                "type": "string",
+                "description": "Machine-readable reason. Each operation lists the codes it can return."
+              }
+            }
+          }
+        ]
       },
       "agentRunnerSessionStep": {
         "type": "object",

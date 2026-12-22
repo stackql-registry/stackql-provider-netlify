@@ -9,7 +9,7 @@ Netlify publishes a Swagger 2.0 document, not OpenAPI 3. `@stackql/provider-util
 - `GET /api/v1/sites/{site_id}/env` repeats the base path (`basePath` is already `/api/v1`); the key is rewritten to `/sites/{site_id}/env`.
 - Three operations are tagged `x-internal` (`updatePlugin`, `getLatestPluginRuns`, `createPluginRun` - build plugin runs, used by Netlify's own build system). They are dropped rather than exposed.
 
-Result: 113 paths, 177 operations, 103 schemas. Both `swagger.json` and the preprocessed `openapi.json` are committed so a refresh is a reviewed diff.
+Result (2026-08 refresh): 113 paths, 177 operations, 103 schemas; see section 16 for the current counts. Both `swagger.json` and the preprocessed `openapi.json` are committed so a refresh is a reviewed diff.
 
 ## 2. Service split
 
@@ -102,6 +102,19 @@ Against the `jeffreyaven` team (Personal plan) and the `sqlpedia` site, through 
 - `EXEC netlify.sites.sites.purge_cache`
 
 Netlify returns `403 Upgrade your Netlify account to set specific scopes` when `scopes` is supplied on a Personal plan, so the smoke suite omits it. `service_manifests.get` for some add-ons returns an upstream 500 (`no address for ...execute-api...`), unrelated to the provider.
+
+## 16. Spec refresh (2026-12-22)
+
+Upstream `info.version` 2.57.0 -> 3.2.0 (spec-drift issue #4): 116 -> 125 Swagger paths, 177 -> 187 operations after preprocessing (the same 3 `x-internal` operations are still dropped). Purely additive: no operation removed or moved, no response column removed (29 columns added to existing operations). The 10 new operations were placed as follows:
+
+- `listDeployFiles`, `getDeployFileByPathName` -> new `deploys.deploy_files` (`list`, `get`), mirroring `sites.site_files`. `uploadDeployFile` stays on `deploys.deploys.upload_file` (no move, per the rule in section 14).
+- `uploadDeployServer` (`PUT /deploys/{deploy_id}/server/{code_sha}`) -> `deploys.deploys.upload_server` exec, wired like the other `upload_*` methods (raw `application/octet-stream` body from the `file_body` column).
+- `createSiteAgentRunner` -> `agent_runners.agent_runners.create_for_site` insert (site-scoped variant, JSON body, distinct required parameters from `create`).
+- `stopAgentRunner` -> `agent_runners.agent_runners.stop` exec; `stopAgentRunnerSession`, `answerAgentRunnerSession` -> `agent_runners.agent_runner_sessions.stop` / `answer` exec.
+- `getAgentRunnerDiff` returns `text/plain` (a unified diff), so it is `agent_runners.agent_runners.get_diff` exec rather than a selectable resource with no columns.
+- `getIdentityUser`, `lookupIdentityUser` (Netlify Identity users of a site) -> new `sites.identity_users` (`get` select, `lookup` exec, POST with an `email` body), in the `sites` service with the other site-scoped resources.
+
+Result: 17 services, 45 -> 47 resources, 177 -> 187 methods. The new methods have not been exercised live.
 
 ## Open
 

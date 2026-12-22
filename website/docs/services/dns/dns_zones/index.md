@@ -260,7 +260,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td></td>
     <td><a href="#parameter-account_slug"><code>account_slug</code></a></td>
-    <td></td>
+    <td>Returns the DNS zones for the team given by `account_slug`, or all DNS zones the current user can access.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -365,7 +365,7 @@ WHERE zone_id = '{{ zone_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-get all DNS zones the user has access to
+Returns the DNS zones for the team given by `account_slug`, or all DNS zones the current user can access.
 
 ```sql
 SELECT

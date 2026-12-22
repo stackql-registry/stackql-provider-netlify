@@ -1300,6 +1300,8 @@ url
           - "{{ required_functions }}"
         required_edge_functions:
           - "{{ required_edge_functions }}"
+        required_server:
+          - "{{ required_server }}"
         error_message: "{{ error_message }}"
         branch: "{{ branch }}"
         commit_ref: "{{ commit_ref }}"

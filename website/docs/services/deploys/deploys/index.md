@@ -177,6 +177,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="required_server" /></td>
+    <td><code>array</code></td>
+    <td>The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to be uploaded to complete the deploy. A deploy has at most one server, so this holds either nothing or a single digest. </td>
+</tr>
+<tr>
     <td><CopyableCode code="review_url" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -359,6 +364,11 @@ The following fields are returned by `SELECT` queries:
     <td><CopyableCode code="required_functions" /></td>
     <td><code>array</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="required_server" /></td>
+    <td><code>array</code></td>
+    <td>The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to be uploaded to complete the deploy. A deploy has at most one server, so this holds either nothing or a single digest. </td>
 </tr>
 <tr>
     <td><CopyableCode code="review_url" /></td>
@@ -545,6 +555,11 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="required_server" /></td>
+    <td><code>array</code></td>
+    <td>The SHA256 digest of the deploy's Netlify Server bundle, when it still needs to be uploaded to complete the deploy. A deploy has at most one server, so this holds either nothing or a single digest. </td>
+</tr>
+<tr>
     <td><CopyableCode code="review_url" /></td>
     <td><code>string</code></td>
     <td></td>
@@ -649,14 +664,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-deploy_id"><code>deploy_id</code></a>, <a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Marks a deploy for deletion.</td>
 </tr>
 <tr>
     <td><a href="#delete_by_id"><CopyableCode code="delete_by_id" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-deploy_id"><code>deploy_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Marks a deploy for deletion.</td>
 </tr>
 <tr>
     <td><a href="#cancel"><CopyableCode code="cancel" /></a></td>
@@ -670,14 +685,14 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-deploy_id"><code>deploy_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Publishes a previous deploy of the site.</td>
 </tr>
 <tr>
     <td><a href="#rollback"><CopyableCode code="rollback" /></a></td>
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Rolls back the production deploy to the deploy referenced by its `rollback_id`. Does nothing if the current production deploy has no `rollback_id`.</td>
 </tr>
 <tr>
     <td><a href="#update_validations_report"><CopyableCode code="update_validations_report" /></a></td>
@@ -691,7 +706,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-deploy_id"><code>deploy_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Locks a deploy so that subsequent deploys are built but not published. If the deploy is not the site's published deploy, locking publishes it first. When publishing is gated, the publish and lock are queued and the API responds with 202 Accepted and the deploy; poll `getDeploy` to follow it.</td>
 </tr>
 <tr>
     <td><a href="#unlock"><CopyableCode code="unlock" /></a></td>
@@ -713,6 +728,13 @@ The following methods are available for this resource:
     <td><a href="#parameter-deploy_id"><code>deploy_id</code></a>, <a href="#parameter-name"><code>name</code></a>, <a href="#parameter-file_body"><code>file_body</code></a></td>
     <td><a href="#parameter-runtime"><code>runtime</code></a>, <a href="#parameter-invocation_mode"><code>invocation_mode</code></a>, <a href="#parameter-timeout"><code>timeout</code></a>, <a href="#parameter-size"><code>size</code></a>, <a href="#parameter-X-Nf-Retry-Count"><code>X-Nf-Retry-Count</code></a></td>
     <td></td>
+</tr>
+<tr>
+    <td><a href="#upload_server"><CopyableCode code="upload_server" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-deploy_id"><code>deploy_id</code></a>, <a href="#parameter-code_sha"><code>code_sha</code></a>, <a href="#parameter-file_body"><code>file_body</code></a></td>
+    <td><a href="#parameter-size"><code>size</code></a>, <a href="#parameter-X-Nf-Retry-Count"><code>X-Nf-Retry-Count</code></a></td>
+    <td>Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy&lt;br /&gt;declared in its `server` property.&lt;br /&gt;</td>
 </tr>
 <tr>
     <td><a href="#upload_edge_function"><CopyableCode code="upload_edge_function" /></a></td>
@@ -876,6 +898,7 @@ published_at,
 required,
 required_edge_functions,
 required_functions,
+required_server,
 review_url,
 screenshot_url,
 skew_protection_token,
@@ -922,6 +945,7 @@ published_at,
 required,
 required_edge_functions,
 required_functions,
+required_server,
 review_url,
 screenshot_url,
 skew_protection_token,
@@ -974,6 +998,7 @@ published_at,
 required,
 required_edge_functions,
 required_functions,
+required_server,
 review_url,
 screenshot_url,
 skew_protection_token,
@@ -1012,6 +1037,7 @@ draft,
 async,
 functions,
 edge_functions,
+server,
 function_schedules,
 functions_config,
 branch,
@@ -1033,6 +1059,7 @@ SELECT
 {{ async }},
 '{{ functions }}',
 '{{ edge_functions }}',
+'{{ server }}',
 '{{ function_schedules }}',
 '{{ functions_config }}',
 '{{ branch }}',
@@ -1072,6 +1099,7 @@ published_at,
 required,
 required_edge_functions,
 required_functions,
+required_server,
 review_url,
 screenshot_url,
 skew_protection_token,
@@ -1116,6 +1144,30 @@ url
         A hash mapping edge-function bundle formats to the code_sha of each bundle. The
         response's required_edge_functions lists which of these still need to be uploaded.
         (opaque JSON object)
+    - name: server
+      description: |
+        The deploy's Netlify Server. A deploy has at most one. The response's
+        required_server says whether it still needs to be uploaded.
+      value:
+        sha: "{{ sha }}"
+        region: "{{ region }}"
+        instance_size: "{{ instance_size }}"
+        routes:
+          - pattern: "{{ pattern }}"
+            literal: "{{ literal }}"
+            expression: "{{ expression }}"
+            methods: "{{ methods }}"
+            prefer_static: {{ prefer_static }}
+        excluded_routes:
+          - pattern: "{{ pattern }}"
+            literal: "{{ literal }}"
+            expression: "{{ expression }}"
+        runtime_version: "{{ runtime_version }}"
+        generator: "{{ generator }}"
+        scale:
+          min: {{ min }}
+          max: {{ max }}
+        sticky_sessions: {{ sticky_sessions }}
     - name: function_schedules
       value:
         - name: "{{ name }}"
@@ -1186,6 +1238,7 @@ draft = {{ draft }},
 async = {{ async }},
 functions = '{{ functions }}',
 edge_functions = '{{ edge_functions }}',
+server = '{{ server }}',
 function_schedules = '{{ function_schedules }}',
 functions_config = '{{ functions_config }}',
 branch = '{{ branch }}',
@@ -1222,6 +1275,7 @@ published_at,
 required,
 required_edge_functions,
 required_functions,
+required_server,
 review_url,
 screenshot_url,
 skew_protection_token,
@@ -1247,7 +1301,7 @@ url;
 >
 <TabItem value="delete">
 
-No description available.
+Marks a deploy for deletion.
 
 ```sql
 DELETE FROM netlify.deploys.deploys
@@ -1258,7 +1312,7 @@ AND site_id = '{{ site_id }}' --required
 </TabItem>
 <TabItem value="delete_by_id">
 
-No description available.
+Marks a deploy for deletion.
 
 ```sql
 DELETE FROM netlify.deploys.deploys
@@ -1282,6 +1336,7 @@ WHERE deploy_id = '{{ deploy_id }}' --required
         { label: 'unlock', value: 'unlock' },
         { label: 'upload_file', value: 'upload_file' },
         { label: 'upload_function', value: 'upload_function' },
+        { label: 'upload_server', value: 'upload_server' },
         { label: 'upload_edge_function', value: 'upload_edge_function' }
     ]}
 >
@@ -1297,7 +1352,7 @@ EXEC netlify.deploys.deploys.cancel
 </TabItem>
 <TabItem value="restore">
 
-Created
+Publishes a previous deploy of the site.
 
 ```sql
 EXEC netlify.deploys.deploys.restore 
@@ -1308,7 +1363,7 @@ EXEC netlify.deploys.deploys.restore
 </TabItem>
 <TabItem value="rollback">
 
-No content
+Rolls back the production deploy to the deploy referenced by its `rollback_id`. Does nothing if the current production deploy has no `rollback_id`.
 
 ```sql
 EXEC netlify.deploys.deploys.rollback 
@@ -1332,7 +1387,7 @@ EXEC netlify.deploys.deploys.update_validations_report
 </TabItem>
 <TabItem value="lock">
 
-OK
+Locks a deploy so that subsequent deploys are built but not published. If the deploy is not the site's published deploy, locking publishes it first. When publishing is gated, the publish and lock are queued and the API responds with 202 Accepted and the deploy; poll `getDeploy` to follow it.
 
 ```sql
 EXEC netlify.deploys.deploys.lock 
@@ -1377,6 +1432,23 @@ EXEC netlify.deploys.deploys.upload_function
 @runtime='{{ runtime }}', 
 @invocation_mode='{{ invocation_mode }}', 
 @timeout='{{ timeout }}', 
+@size='{{ size }}', 
+@X-Nf-Retry-Count='{{ X-Nf-Retry-Count }}' 
+@@json=
+'{
+"file_body": "{{ file_body }}"
+}'
+;
+```
+</TabItem>
+<TabItem value="upload_server">
+
+Uploads the deploy's Netlify Server bundle, addressed by the digest the deploy&lt;br /&gt;declared in its `server` property.&lt;br /&gt;
+
+```sql
+EXEC netlify.deploys.deploys.upload_server 
+@deploy_id='{{ deploy_id }}' --required, 
+@code_sha='{{ code_sha }}' --required, 
 @size='{{ size }}', 
 @X-Nf-Retry-Count='{{ X-Nf-Retry-Count }}' 
 @@json=

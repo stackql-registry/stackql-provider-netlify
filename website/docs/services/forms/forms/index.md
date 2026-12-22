@@ -116,7 +116,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-form_id"><code>form_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Deletes a form and all of its submissions.</td>
 </tr>
 </tbody>
 </table>
@@ -186,7 +186,7 @@ WHERE site_id = '{{ site_id }}' -- required
 >
 <TabItem value="delete">
 
-No description available.
+Deletes a form and all of its submissions.
 
 ```sql
 DELETE FROM netlify.forms.forms

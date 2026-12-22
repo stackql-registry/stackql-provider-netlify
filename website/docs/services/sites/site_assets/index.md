@@ -209,35 +209,35 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-asset_id"><code>asset_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>_This endpoint is only available to certain sites._</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>_This endpoint is only available to certain sites._</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-name"><code>name</code></a>, <a href="#parameter-size"><code>size</code></a>, <a href="#parameter-content_type"><code>content_type</code></a>, <a href="#parameter-site_id"><code>site_id</code></a></td>
     <td><a href="#parameter-visibility"><code>visibility</code></a></td>
-    <td></td>
+    <td>_This endpoint is only available to certain sites._</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
     <td><CopyableCode code="replace" /></td>
     <td><a href="#parameter-state"><code>state</code></a>, <a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-asset_id"><code>asset_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>_This endpoint is only available to certain sites._</td>
 </tr>
 <tr>
     <td><a href="#delete"><CopyableCode code="delete" /></a></td>
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-asset_id"><code>asset_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>_This endpoint is only available to certain sites._</td>
 </tr>
 </tbody>
 </table>
@@ -304,7 +304,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-OK
+_This endpoint is only available to certain sites._
 
 ```sql
 SELECT
@@ -328,7 +328,7 @@ AND asset_id = '{{ asset_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-OK
+_This endpoint is only available to certain sites._
 
 ```sql
 SELECT
@@ -363,7 +363,7 @@ WHERE site_id = '{{ site_id }}' -- required
 >
 <TabItem value="create">
 
-No description available.
+_This endpoint is only available to certain sites._
 
 ```sql
 INSERT INTO netlify.sites.site_assets (
@@ -420,7 +420,7 @@ form
 >
 <TabItem value="update">
 
-No description available.
+_This endpoint is only available to certain sites._
 
 ```sql
 REPLACE netlify.sites.site_assets
@@ -458,7 +458,7 @@ visibility;
 >
 <TabItem value="delete">
 
-No description available.
+_This endpoint is only available to certain sites._
 
 ```sql
 DELETE FROM netlify.sites.site_assets

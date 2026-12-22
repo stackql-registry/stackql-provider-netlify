@@ -161,7 +161,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.</td>
 </tr>
 </tbody>
 </table>
@@ -235,7 +235,7 @@ WHERE site_id = '{{ site_id }}' -- required
 >
 <TabItem value="configure">
 
-OK
+Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.
 
 ```sql
 EXEC netlify.sites.site_dns.configure 

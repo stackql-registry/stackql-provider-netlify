@@ -88,8 +88,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-site_id"><code>site_id</code></a></td>
+    <td>Returns the available outgoing hook types. When `site_id` is given, returns only the types available to that site.</td>
 </tr>
 </tbody>
 </table>
@@ -107,6 +107,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     </tr>
 </thead>
 <tbody>
+<tr id="parameter-site_id">
+    <td><CopyableCode code="site_id" /></td>
+    <td><code>string</code></td>
+    <td>Only return the hook types available to this site.</td>
+</tr>
 </tbody>
 </table>
 
@@ -120,7 +125,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="list">
 
-OK
+Returns the available outgoing hook types. When `site_id` is given, returns only the types available to that site.
 
 ```sql
 SELECT
@@ -128,6 +133,7 @@ name,
 events,
 fields
 FROM netlify.hooks.hook_types
+WHERE site_id = '{{ site_id }}'
 ;
 ```
 </TabItem>

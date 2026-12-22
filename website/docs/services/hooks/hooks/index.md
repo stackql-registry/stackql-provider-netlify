@@ -175,8 +175,8 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-form_id"><code>form_id</code></a>, <a href="#parameter-event"><code>event</code></a></td>
+    <td>Returns the outgoing hooks for a site. Pass `form_id` or `event` to filter the results.</td>
 </tr>
 <tr>
     <td><a href="#create"><CopyableCode code="create" /></a></td>
@@ -204,7 +204,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-hook_id"><code>hook_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Re-enables an outgoing hook that was disabled after repeated delivery errors.</td>
 </tr>
 </tbody>
 </table>
@@ -231,6 +231,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="site_id" /></td>
     <td><code>string</code></td>
     <td></td>
+</tr>
+<tr id="parameter-event">
+    <td><CopyableCode code="event" /></td>
+    <td><code>string</code></td>
+    <td>Only return hooks for this event name.</td>
+</tr>
+<tr id="parameter-form_id">
+    <td><CopyableCode code="form_id" /></td>
+    <td><code>string</code></td>
+    <td>Only return hooks attached to this form.</td>
 </tr>
 </tbody>
 </table>
@@ -265,7 +275,7 @@ WHERE hook_id = '{{ hook_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-OK
+Returns the outgoing hooks for a site. Pass `form_id` or `event` to filter the results.
 
 ```sql
 SELECT
@@ -279,6 +289,8 @@ type,
 updated_at
 FROM netlify.hooks.hooks
 WHERE site_id = '{{ site_id }}' -- required
+AND form_id = '{{ form_id }}'
+AND event = '{{ event }}'
 ;
 ```
 </TabItem>
@@ -434,7 +446,7 @@ WHERE hook_id = '{{ hook_id }}' --required
 >
 <TabItem value="enable">
 
-OK
+Re-enables an outgoing hook that was disabled after repeated delivery errors.
 
 ```sql
 EXEC netlify.hooks.hooks.enable 

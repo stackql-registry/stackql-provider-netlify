@@ -163,6 +163,13 @@ const REQUEST_RULES = {
         body: '{{ .file_body }}',
         templateType: JSON_TEMPLATE_RAW,
       },
+      upload_server: {
+        column: 'file_body',
+        mediaType: 'application/octet-stream',
+        schema: { type: 'string', 'x-stackQL-stringOnly': true, description: 'Raw Netlify Server bundle sent as the application/octet-stream request body.' },
+        body: '{{ .file_body }}',
+        templateType: JSON_TEMPLATE_RAW,
+      },
     },
   },
 };
