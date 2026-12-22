@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the builds resource in the netlify builds service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -148,7 +148,7 @@ The following methods are available for this resource:
     <td><a href="#list"><CopyableCode code="list" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
-    <td><a href="#parameter-page"><code>page</code></a>, <a href="#parameter-per_page"><code>per_page</code></a></td>
+    <td><a href="#parameter-sha"><code>sha</code></a>, <a href="#parameter-page"><code>page</code></a>, <a href="#parameter-per_page"><code>per_page</code></a></td>
     <td></td>
 </tr>
 <tr>
@@ -162,7 +162,7 @@ The following methods are available for this resource:
     <td><a href="#create"><CopyableCode code="create" /></a></td>
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
-    <td><a href="#parameter-branch"><code>branch</code></a>, <a href="#parameter-clear_cache"><code>clear_cache</code></a>, <a href="#parameter-image"><code>image</code></a>, <a href="#parameter-template_id"><code>template_id</code></a>, <a href="#parameter-title"><code>title</code></a></td>
+    <td><a href="#parameter-branch"><code>branch</code></a>, <a href="#parameter-clear_cache"><code>clear_cache</code></a>, <a href="#parameter-commit_sha"><code>commit_sha</code></a>, <a href="#parameter-draft"><code>draft</code></a>, <a href="#parameter-image"><code>image</code></a>, <a href="#parameter-review_id"><code>review_id</code></a>, <a href="#parameter-template_id"><code>template_id</code></a>, <a href="#parameter-title"><code>title</code></a></td>
     <td>Runs a build for a site. The build will be scheduled to run at the first opportunity, but it might not start immediately if insufficient account build capacity is available.&lt;br /&gt;&lt;br /&gt;Files for build can be uploaded as a zipped site using one of these methods:&lt;br /&gt;1. Set Content-Type to 'application/zip' and send the zip file as the raw request body&lt;br /&gt;2. Set Content-Type to 'multipart/form-data' and include the zip file in the 'zip' field&lt;br /&gt;</td>
 </tr>
 <tr>
@@ -225,6 +225,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>boolean</code></td>
     <td>Whether to clear the build cache before building</td>
 </tr>
+<tr id="parameter-commit_sha">
+    <td><CopyableCode code="commit_sha" /></td>
+    <td><code>string</code></td>
+    <td>The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads</td>
+</tr>
+<tr id="parameter-draft">
+    <td><CopyableCode code="draft" /></td>
+    <td><code>boolean</code></td>
+    <td>Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts</td>
+</tr>
 <tr id="parameter-image">
     <td><CopyableCode code="image" /></td>
     <td><code>string</code></td>
@@ -239,6 +249,16 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><CopyableCode code="per_page" /></td>
     <td><code>integer (int32)</code></td>
     <td></td>
+</tr>
+<tr id="parameter-review_id">
+    <td><CopyableCode code="review_id" /></td>
+    <td><code>integer</code></td>
+    <td>The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads</td>
+</tr>
+<tr id="parameter-sha">
+    <td><CopyableCode code="sha" /></td>
+    <td><code>string</code></td>
+    <td>Filter builds by commit SHA (full SHA only; abbreviated SHAs not supported)</td>
 </tr>
 <tr id="parameter-task_id">
     <td><CopyableCode code="task_id" /></td>
@@ -281,6 +301,7 @@ error,
 sha
 FROM netlify.builds.builds
 WHERE site_id = '{{ site_id }}' -- required
+AND sha = '{{ sha }}'
 AND page = '{{ page }}'
 AND per_page = '{{ per_page }}'
 ;
@@ -325,7 +346,10 @@ zip,
 site_id,
 branch,
 clear_cache,
+commit_sha,
+draft,
 image,
+review_id,
 template_id,
 title
 )
@@ -334,7 +358,10 @@ SELECT
 '{{ site_id }}',
 '{{ branch }}',
 '{{ clear_cache }}',
+'{{ commit_sha }}',
+'{{ draft }}',
 '{{ image }}',
+'{{ review_id }}',
 '{{ template_id }}',
 '{{ title }}'
 RETURNING
@@ -369,10 +396,22 @@ sha
       value: {{ clear_cache }}
       description: Whether to clear the build cache before building
       description: Whether to clear the build cache before building
+    - name: commit_sha
+      value: "{{ commit_sha }}"
+      description: The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads
+      description: The commit SHA to build; when omitted, the head of the branch or pull request is fetched from the git host. Ignored for zip uploads
+    - name: draft
+      value: {{ draft }}
+      description: Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts
+      description: Whether to create a draft deploy, which uses the deploy-preview context and is never published; review_id builds are always drafts
     - name: image
       value: "{{ image }}"
       description: The build image tag to use for the build
       description: The build image tag to use for the build
+    - name: review_id
+      value: {{ review_id }}
+      description: The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads
+      description: The merge/pull request ID to build; triggers a deploy preview. Ignored for zip uploads
     - name: template_id
       value: "{{ template_id }}"
       description: The build template to use for the build

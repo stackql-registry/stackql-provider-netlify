@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the agent_runner_sessions resource in the netlify agent_runners service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -98,7 +98,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="deploy_url" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>URL of the session's deploy preview.</td>
 </tr>
 <tr>
     <td><CopyableCode code="done_at" /></td>
@@ -111,9 +111,19 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="interactions" /></td>
+    <td><code>object</code></td>
+    <td>Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.</td>
+</tr>
+<tr>
     <td><CopyableCode code="is_published" /></td>
     <td><code>boolean</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="paused_at" /></td>
+    <td><code>string (dateTime)</code></td>
+    <td>When the session paused waiting on an interaction. Null once it resumes.</td>
 </tr>
 <tr>
     <td><CopyableCode code="prompt" /></td>
@@ -123,7 +133,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="result" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>The agent's summary of what it did.</td>
 </tr>
 <tr>
     <td><CopyableCode code="result_diff" /></td>
@@ -133,7 +143,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="steps" /></td>
@@ -148,6 +158,11 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (dateTime)</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="usage" /></td>
+    <td><code>object</code></td>
     <td></td>
 </tr>
 <tr>
@@ -217,7 +232,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="deploy_url" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>URL of the session's deploy preview.</td>
 </tr>
 <tr>
     <td><CopyableCode code="done_at" /></td>
@@ -230,9 +245,19 @@ The following fields are returned by `SELECT` queries:
     <td></td>
 </tr>
 <tr>
+    <td><CopyableCode code="interactions" /></td>
+    <td><code>object</code></td>
+    <td>Questions and requests from the agent, keyed by reference ID. A pending one pauses the session in `await_input` until it's answered or skipped.</td>
+</tr>
+<tr>
     <td><CopyableCode code="is_published" /></td>
     <td><code>boolean</code></td>
     <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="paused_at" /></td>
+    <td><code>string (dateTime)</code></td>
+    <td>When the session paused waiting on an interaction. Null once it resumes.</td>
 </tr>
 <tr>
     <td><CopyableCode code="prompt" /></td>
@@ -242,7 +267,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="result" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>The agent's summary of what it did.</td>
 </tr>
 <tr>
     <td><CopyableCode code="result_diff" /></td>
@@ -252,7 +277,7 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>One of `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.</td>
 </tr>
 <tr>
     <td><CopyableCode code="steps" /></td>
@@ -267,6 +292,11 @@ The following fields are returned by `SELECT` queries:
 <tr>
     <td><CopyableCode code="updated_at" /></td>
     <td><code>string (dateTime)</code></td>
+    <td></td>
+</tr>
+<tr>
+    <td><CopyableCode code="usage" /></td>
+    <td><code>object</code></td>
     <td></td>
 </tr>
 <tr>
@@ -313,7 +343,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="insert" /></td>
     <td><a href="#parameter-agent_runner_id"><code>agent_runner_id</code></a></td>
     <td><a href="#parameter-prompt"><code>prompt</code></a>, <a href="#parameter-agent"><code>agent</code></a>, <a href="#parameter-model"><code>model</code></a>, <a href="#parameter-file_keys"><code>file_keys</code></a></td>
-    <td></td>
+    <td>Starts a follow-up session on the run.</td>
 </tr>
 <tr>
     <td><a href="#update"><CopyableCode code="update" /></a></td>
@@ -327,7 +357,21 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-agent_runner_id"><code>agent_runner_id</code></a>, <a href="#parameter-agent_runner_session_id"><code>agent_runner_session_id</code></a></td>
     <td></td>
+    <td>Same as `POST /agent_runners/&#123;agent_runner_id&#125;/sessions/&#123;agent_runner_session_id&#125;/stop`. Doesn't delete the session.</td>
+</tr>
+<tr>
+    <td><a href="#stop"><CopyableCode code="stop" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-agent_runner_id"><code>agent_runner_id</code></a>, <a href="#parameter-agent_runner_session_id"><code>agent_runner_session_id</code></a></td>
     <td></td>
+    <td>Stops the session. Stopping happens in the background.</td>
+</tr>
+<tr>
+    <td><a href="#answer"><CopyableCode code="answer" /></a></td>
+    <td><CopyableCode code="exec" /></td>
+    <td><a href="#parameter-agent_runner_id"><code>agent_runner_id</code></a>, <a href="#parameter-agent_runner_session_id"><code>agent_runner_session_id</code></a>, <a href="#parameter-refId"><code>refId</code></a></td>
+    <td></td>
+    <td>Answers or skips a pending interaction and resumes the session. A session waiting on an interaction is in the `await_input` state.</td>
 </tr>
 </tbody>
 </table>
@@ -358,17 +402,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-agent">
     <td><CopyableCode code="agent" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Use the request body instead.</td>
 </tr>
 <tr id="parameter-file_keys">
     <td><CopyableCode code="file_keys" /></td>
     <td><code>array</code></td>
-    <td></td>
+    <td>Use the request body instead.</td>
 </tr>
 <tr id="parameter-from">
     <td><CopyableCode code="from" /></td>
     <td><code>integer</code></td>
-    <td></td>
+    <td>Unix timestamp. Only sessions created at or after this time.</td>
 </tr>
 <tr id="parameter-is_published">
     <td><CopyableCode code="is_published" /></td>
@@ -378,7 +422,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-model">
     <td><CopyableCode code="model" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Use the request body instead.</td>
 </tr>
 <tr id="parameter-order_by">
     <td><CopyableCode code="order_by" /></td>
@@ -398,17 +442,17 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 <tr id="parameter-prompt">
     <td><CopyableCode code="prompt" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Use the request body instead.</td>
 </tr>
 <tr id="parameter-state">
     <td><CopyableCode code="state" /></td>
     <td><code>string</code></td>
-    <td></td>
+    <td>Only sessions in this state: `new`, `running`, `await_input`, `interrupted`, `error`, `done` or `cancelled`.</td>
 </tr>
 <tr id="parameter-to">
     <td><CopyableCode code="to" /></td>
     <td><code>integer</code></td>
-    <td></td>
+    <td>Unix timestamp. Only sessions created before this time.</td>
 </tr>
 </tbody>
 </table>
@@ -440,7 +484,9 @@ created_at,
 deploy_url,
 done_at,
 duration,
+interactions,
 is_published,
+paused_at,
 prompt,
 result,
 result_diff,
@@ -448,6 +494,7 @@ state,
 steps,
 title,
 updated_at,
+usage,
 user
 FROM netlify.agent_runners.agent_runner_sessions
 WHERE agent_runner_id = '{{ agent_runner_id }}' -- required
@@ -473,7 +520,9 @@ created_at,
 deploy_url,
 done_at,
 duration,
+interactions,
 is_published,
+paused_at,
 prompt,
 result,
 result_diff,
@@ -481,6 +530,7 @@ state,
 steps,
 title,
 updated_at,
+usage,
 user
 FROM netlify.agent_runners.agent_runner_sessions
 WHERE agent_runner_id = '{{ agent_runner_id }}' -- required
@@ -507,10 +557,14 @@ AND order_by = '{{ order_by }}'
 >
 <TabItem value="create">
 
-No description available.
+Starts a follow-up session on the run.
 
 ```sql
 INSERT INTO netlify.agent_runners.agent_runner_sessions (
+prompt,
+agent,
+model,
+mode,
 agent_runner_id,
 prompt,
 agent,
@@ -518,6 +572,10 @@ model,
 file_keys
 )
 SELECT 
+'{{ prompt }}',
+'{{ agent }}',
+'{{ model }}',
+'{{ mode }}',
 '{{ agent_runner_id }}',
 '{{ prompt }}',
 '{{ agent }}',
@@ -536,7 +594,9 @@ created_at,
 deploy_url,
 done_at,
 duration,
+interactions,
 is_published,
+paused_at,
 prompt,
 result,
 result_diff,
@@ -544,6 +604,7 @@ state,
 steps,
 title,
 updated_at,
+usage,
 user
 ;
 ```
@@ -558,12 +619,35 @@ user
       description: Required parameter for the agent_runner_sessions resource.
     - name: prompt
       value: "{{ prompt }}"
+      description: |
+        What the agent should do. Required.
     - name: agent
       value: "{{ agent }}"
     - name: model
       value: "{{ model }}"
+      description: |
+        Model for the agent to use. Omit to let Netlify choose.
+    - name: mode
+      value: "{{ mode }}"
+      description: |
+        \`normal\` (the default) changes code; \`ask\` answers questions without changing code.
+      valid_values: ['normal', 'ask']
+    - name: prompt
+      value: "{{ prompt }}"
+      description: Use the request body instead.
+      description: Use the request body instead.
+    - name: agent
+      value: "{{ agent }}"
+      description: Use the request body instead.
+      description: Use the request body instead.
+    - name: model
+      value: "{{ model }}"
+      description: Use the request body instead.
+      description: Use the request body instead.
     - name: file_keys
       value: "{{ file_keys }}"
+      description: Use the request body instead.
+      description: Use the request body instead.
 `}</CodeBlock>
 
 </TabItem>
@@ -603,7 +687,9 @@ created_at,
 deploy_url,
 done_at,
 duration,
+interactions,
 is_published,
+paused_at,
 prompt,
 result,
 result_diff,
@@ -611,6 +697,7 @@ state,
 steps,
 title,
 updated_at,
+usage,
 user;
 ```
 </TabItem>
@@ -627,12 +714,53 @@ user;
 >
 <TabItem value="delete">
 
-No description available.
+Same as `POST /agent_runners/&#123;agent_runner_id&#125;/sessions/&#123;agent_runner_session_id&#125;/stop`. Doesn't delete the session.
 
 ```sql
 DELETE FROM netlify.agent_runners.agent_runner_sessions
 WHERE agent_runner_id = '{{ agent_runner_id }}' --required
 AND agent_runner_session_id = '{{ agent_runner_session_id }}' --required
+;
+```
+</TabItem>
+</Tabs>
+
+
+## Lifecycle Methods
+
+<Tabs
+    defaultValue="stop"
+    values={[
+        { label: 'stop', value: 'stop' },
+        { label: 'answer', value: 'answer' }
+    ]}
+>
+<TabItem value="stop">
+
+Stops the session. Stopping happens in the background.
+
+```sql
+EXEC netlify.agent_runners.agent_runner_sessions.stop 
+@agent_runner_id='{{ agent_runner_id }}' --required, 
+@agent_runner_session_id='{{ agent_runner_session_id }}' --required
+;
+```
+</TabItem>
+<TabItem value="answer">
+
+Answers or skips a pending interaction and resumes the session. A session waiting on an interaction is in the `await_input` state.
+
+```sql
+EXEC netlify.agent_runners.agent_runner_sessions.answer 
+@agent_runner_id='{{ agent_runner_id }}' --required, 
+@agent_runner_session_id='{{ agent_runner_session_id }}' --required 
+@@json=
+'{
+"refId": "{{ refId }}", 
+"response": "{{ response }}", 
+"skipped": {{ skipped }}, 
+"instruction": "{{ instruction }}"
+}'
 ;
 ```
 </TabItem>

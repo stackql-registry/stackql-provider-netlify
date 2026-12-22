@@ -22,12 +22,14 @@ const byOperationId = {
   listSiteSnippets: 'sites', createSiteSnippet: 'sites', getSiteSnippet: 'sites', updateSiteSnippet: 'sites', deleteSiteSnippet: 'sites',
   listSiteDeployedBranches: 'sites',
   getDNSForSite: 'sites', configureDNSForSite: 'sites',
+  getIdentityUser: 'sites', lookupIdentityUser: 'sites',
   purgeCache: 'sites',
   // deploys
   listSiteDeploys: 'deploys', createSiteDeploy: 'deploys', getSiteDeploy: 'deploys', updateSiteDeploy: 'deploys', deleteSiteDeploy: 'deploys',
   cancelSiteDeploy: 'deploys', restoreSiteDeploy: 'deploys', rollbackSiteDeploy: 'deploys', getDeploy: 'deploys', deleteDeploy: 'deploys',
   updateDeployValidations: 'deploys', lockDeploy: 'deploys', unlockDeploy: 'deploys',
-  uploadDeployFile: 'deploys', uploadDeployFunction: 'deploys', uploadDeployEdgeFunction: 'deploys',
+  uploadDeployFile: 'deploys', uploadDeployFunction: 'deploys', uploadDeployEdgeFunction: 'deploys', uploadDeployServer: 'deploys',
+  listDeployFiles: 'deploys', getDeployFileByPathName: 'deploys',
   listDeployKeys: 'deploys', createDeployKey: 'deploys', getDeployKey: 'deploys', deleteDeployKey: 'deploys',
   // builds
   listSiteBuilds: 'builds', createSiteBuild: 'builds', getSiteBuild: 'builds', updateSiteBuildLog: 'builds', notifyBuildStart: 'builds',
@@ -71,8 +73,10 @@ const byOperationId = {
   listAgentRunners: 'agent_runners', createAgentRunner: 'agent_runners', createAgentRunnerUploadUrl: 'agent_runners', getAgentRunner: 'agent_runners',
   updateAgentRunner: 'agent_runners', deleteAgentRunner: 'agent_runners', archiveAgentRunner: 'agent_runners',
   agentRunnerPullRequest: 'agent_runners', agentRunnerCommitToBranch: 'agent_runners',
+  createSiteAgentRunner: 'agent_runners', stopAgentRunner: 'agent_runners', getAgentRunnerDiff: 'agent_runners',
   listAgentRunnerSessions: 'agent_runners', createAgentRunnerSession: 'agent_runners', getAgentRunnerSession: 'agent_runners',
   updateAgentRunnerSession: 'agent_runners', deleteAgentRunnerSession: 'agent_runners',
+  stopAgentRunnerSession: 'agent_runners', answerAgentRunnerSession: 'agent_runners',
   listSiteAgentRunnerHooks: 'agent_runners', createSiteAgentRunnerHook: 'agent_runners', getSiteAgentRunnerHook: 'agent_runners',
   updateSiteAgentRunnerHook: 'agent_runners', deleteSiteAgentRunnerHook: 'agent_runners',
   // ai gateway

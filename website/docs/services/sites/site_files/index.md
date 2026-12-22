@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the site_files resource in the netlify sites service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -138,8 +138,8 @@ The following methods are available for this resource:
     <td><a href="#get"><CopyableCode code="get" /></a></td>
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-file_path"><code>file_path</code></a></td>
-    <td></td>
-    <td></td>
+    <td><a href="#parameter-raw"><code>raw</code></a></td>
+    <td>Returns the details of a file in the published deploy. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.</td>
 </tr>
 <tr>
     <td><a href="#list"><CopyableCode code="list" /></a></td>
@@ -174,6 +174,11 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
     <td><code>string</code></td>
     <td></td>
 </tr>
+<tr id="parameter-raw">
+    <td><CopyableCode code="raw" /></td>
+    <td><code>boolean</code></td>
+    <td></td>
+</tr>
 </tbody>
 </table>
 
@@ -188,7 +193,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-OK
+Returns the details of a file in the published deploy. With `raw` set to `true`, returns the file's contents instead, with the file's MIME type.
 
 ```sql
 SELECT
@@ -200,6 +205,7 @@ size
 FROM netlify.sites.site_files
 WHERE site_id = '{{ site_id }}' -- required
 AND file_path = '{{ file_path }}' -- required
+AND raw = '{{ raw }}'
 ;
 ```
 </TabItem>

@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the ssl_certificates resource in the netlify sites service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -148,7 +148,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a>, <a href="#parameter-domain"><code>domain</code></a></td>
     <td></td>
-    <td></td>
+    <td>Returns details about the certificates associated with a domain. The site must be using the domain.</td>
 </tr>
 <tr>
     <td><a href="#provision"><CopyableCode code="provision" /></a></td>
@@ -228,7 +228,7 @@ WHERE site_id = '{{ site_id }}' -- required
 </TabItem>
 <TabItem value="list">
 
-Array of SNI Certificates
+Returns details about the certificates associated with a domain. The site must be using the domain.
 
 ```sql
 SELECT

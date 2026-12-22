@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the build_status resource in the netlify builds service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -99,7 +99,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="select" /></td>
     <td><a href="#parameter-account_id"><code>account_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Returns the team's counts of active, concurrency-pending, and enqueued builds, and its build minutes usage.</td>
 </tr>
 </tbody>
 </table>
@@ -135,7 +135,7 @@ Parameters can be passed in the `WHERE` clause of a query. Check the [Methods](#
 >
 <TabItem value="get">
 
-OK
+Returns the team's counts of active, concurrency-pending, and enqueued builds, and its build minutes usage.
 
 ```sql
 SELECT

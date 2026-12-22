@@ -194,3 +194,13 @@ split_tests.yaml,/sites/{site_id}/traffic_splits/{split_test_id},getSplitTest,ge
 split_tests.yaml,/sites/{site_id}/traffic_splits/{split_test_id}/publish,enableSplitTest,enable_split_test,post,,splitTest,split_test,split_tests,publish,exec,,
 split_tests.yaml,/sites/{site_id}/traffic_splits/{split_test_id}/unpublish,disableSplitTest,disable_split_test,post,,splitTest,split_test,split_tests,unpublish,exec,,
 users.yaml,/user,getCurrentUser,get_current_user,get,,user,user,users,get_current,select,,
+agent_runners.yaml,/sites/{site_id}/agent_runners,createSiteAgentRunner,create_site_agent_runner,post,,agentRunner,agent_runner,agent_runners,create_for_site,insert,,Start an agent run on a site
+agent_runners.yaml,/agent_runners/{agent_runner_id}/stop,stopAgentRunner,stop_agent_runner,post,,agentRunner,agent_runner,agent_runners,stop,exec,,Stop an agent run
+agent_runners.yaml,/agent_runners/{agent_runner_id}/diff,getAgentRunnerDiff,get_agent_runner_diff,get,,agentRunner,agent_runner,agent_runners,get_diff,exec,,Get an agent run's diff
+agent_runners.yaml,/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/stop,stopAgentRunnerSession,stop_agent_runner_session,post,,agentRunnerSession,agent_runner_session,agent_runner_sessions,stop,exec,,Stop an agent run session
+agent_runners.yaml,/agent_runners/{agent_runner_id}/sessions/{agent_runner_session_id}/answers,answerAgentRunnerSession,answer_agent_runner_session,post,,agentRunnerSession,agent_runner_session,agent_runner_sessions,answer,exec,,Answer an agent run session's pending interaction
+deploys.yaml,/deploys/{deploy_id}/files,listDeployFiles,list_deploy_files,get,,file,file,deploy_files,list,select,,List a deploy's files
+deploys.yaml,/deploys/{deploy_id}/files/{path},getDeployFileByPathName,get_deploy_file_by_path_name,get,,file,file,deploy_files,get,select,,Get a deploy file by path
+deploys.yaml,/deploys/{deploy_id}/server/{code_sha},uploadDeployServer,upload_deploy_server,put,,deploy,deploy,deploys,upload_server,exec,,Upload a deploy's Netlify Server bundle
+sites.yaml,/sites/{site_id}/identity/{identity_id}/users/{user_id},getIdentityUser,get_identity_user,get,,identityUser,identity_user,identity_users,get,select,,Get an Identity user
+sites.yaml,/sites/{site_id}/identity/{identity_id}/users/lookup,lookupIdentityUser,lookup_identity_user,post,,identityUser,identity_user,identity_users,lookup,exec,,Look up an Identity user by email

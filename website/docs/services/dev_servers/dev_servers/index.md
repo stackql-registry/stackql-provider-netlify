@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the dev_servers resource in the netlify dev_servers service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -230,7 +230,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="delete" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td><a href="#parameter-branch"><code>branch</code></a></td>
-    <td></td>
+    <td>Stops all dev servers for a branch. Stopping happens in the background.</td>
 </tr>
 <tr>
     <td><a href="#mark_activity"><CopyableCode code="mark_activity" /></a></td>
@@ -414,7 +414,7 @@ url
 >
 <TabItem value="delete">
 
-No description available.
+Stops all dev servers for a branch. Stopping happens in the background.
 
 ```sql
 DELETE FROM netlify.dev_servers.dev_servers

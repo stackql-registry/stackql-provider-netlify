@@ -15,6 +15,7 @@ description: Query, deploy and manage Netlify sites, deploys, builds, environmen
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 id: 'provider-intro'
+softwareApplication: true
 ---
 
 import CopyableCode from '@site/src/components/CopyableCode/CopyableCode';
@@ -25,7 +26,7 @@ Query, provision and operate Netlify using SQL - sites and their build, domain a
 :::info[Provider Summary] 
 
 total services: __17__  
-total resources: __62__  
+total resources: __64__  
 source project: __[stackql-provider-netlify](https://github.com/stackql-registry/stackql-provider-netlify)__  
 
 :::

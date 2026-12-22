@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the sites resource in the netlify sites service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -1300,6 +1300,8 @@ url
           - "{{ required_functions }}"
         required_edge_functions:
           - "{{ required_edge_functions }}"
+        required_server:
+          - "{{ required_server }}"
         error_message: "{{ error_message }}"
         branch: "{{ branch }}"
         commit_ref: "{{ commit_ref }}"

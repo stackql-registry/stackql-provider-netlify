@@ -9,7 +9,7 @@ keywords:
   - infrastructure-as-code
   - configuration-as-data
   - cloud inventory
-description: Query, deploy and manage netlify resources using SQL
+description: "Query, deploy and manage the site_dns resource in the netlify sites service using SQL"
 custom_edit_url: null
 image: /img/stackql-netlify-provider-featured-image.png
 ---
@@ -161,7 +161,7 @@ The following methods are available for this resource:
     <td><CopyableCode code="exec" /></td>
     <td><a href="#parameter-site_id"><code>site_id</code></a></td>
     <td></td>
-    <td></td>
+    <td>Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.</td>
 </tr>
 </tbody>
 </table>
@@ -235,7 +235,7 @@ WHERE site_id = '{{ site_id }}' -- required
 >
 <TabItem value="configure">
 
-OK
+Creates any missing DNS zones and records for the site's custom domain and domain aliases. This usually runs automatically when the custom domain is set.
 
 ```sql
 EXEC netlify.sites.site_dns.configure 
